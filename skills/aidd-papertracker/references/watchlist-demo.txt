@@ -1,0 +1,2 @@
+# Fictional DOI used only with the included offline fixtures.
+10.5555/aidd-demo-preprint

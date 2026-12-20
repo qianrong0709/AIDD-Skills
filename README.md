@@ -7,7 +7,7 @@ Agent skills for reproducible AI-driven drug discovery research. Track papers fr
 | Skill | What it does | Status |
 | --- | --- | --- |
 | [PocketLens](skills/pocketlens/SKILL.md) | Compare 19 task configurations across 13 methods, including their inference inputs and evidence. | Available |
-| [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | Look up papers and check which publication links are supported by public metadata. | Available |
+| [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | Look up papers, track a local DOI watchlist, and report newly observed publication and version links. | Available |
 | AIDD-Eval | Audit comparability and denominators in molecular-generation evaluations. | Planned |
 | AIDD-DataCheck | Check dataset overlap and whether a split supports the intended generalization claim. | Planned |
 
@@ -20,7 +20,9 @@ Ask Codex:
 Start a new session to pick up the installed skills. Try these prompts:
 
 - **`$pocketlens`** Compare Apo2Mol's apo-input and reference-assisted settings. What extra information does each use? Cite the source for each setting.
-- **`$aidd-papertracker`** Check whether this preprint DOI is explicitly linked to a journal version. Label possible matches separately.
+- **`$aidd-papertracker`** Compare my DOI watchlist against my saved snapshot. Show only new deposited links, and list any checks that could not be verified separately.
+
+The [PaperTracker offline demo](skills/aidd-papertracker/references/watchlist.md) shows a first run, a newly deposited publication link, and a repeat run with no new changes.
 
 You can also run the Python tools directly; see each skill's instructions. No accounts or credentials are needed; a live literature lookup requires access to the public metadata provider. PocketLens compares reported evidence, not newly run benchmarks. PaperTracker reports what its sources establish; an absent link is not proof that a paper is unpublished.
 
