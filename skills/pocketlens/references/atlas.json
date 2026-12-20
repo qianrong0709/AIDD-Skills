@@ -1,0 +1,1549 @@
+{
+  "source": "https://github.com/qianrong0709/PocketLens/blob/880efebd20c0d4ee2dc0daa31992db88db444cce/src/data/atlas.json",
+  "curation_date": "2026-10-04",
+  "scope": "Curation cutoff for this seed collection; not a systematic literature search end date.",
+  "records": [
+    {
+      "id": "pocket2mol-denovo",
+      "name": "Pocket2Mol",
+      "variant": "De novo / atom growth",
+      "paper": "https://proceedings.mlr.press/v162/peng22b.html",
+      "code": "https://github.com/pengxingang/Pocket2Mol",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Pocket localization and any reference used during preprocessing must be distinguished from generative conditions.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Pocket-conditioned computational generation is evaluated; exact Vina mode remains uncurated.",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Paper: model and sampling sections"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://proceedings.mlr.press/v162/peng22b.html",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "resgen-denovo",
+      "name": "ResGen",
+      "variant": "De novo / multiscale",
+      "paper": "https://www.nature.com/articles/s42256-023-00712-7",
+      "code": "https://github.com/OdinZhang/ResGen",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph",
+        "Residue graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "The repository example also takes an SDF file. Its role in pocket localization must be audited before claiming a protein-only end-to-end workflow.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Pocket-aware generation is reported; benchmark input preparation is not a prospective validation.",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Paper: parallel multiscale modelling; code README Generation"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s42256-023-00712-7",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "apo2mol-prepared",
+      "name": "Apo2Mol",
+      "variant": "Prepared apo pocket",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13152035/",
+      "code": "https://github.com/AIDD-LiLab/Apo2Mol",
+      "task": "De novo",
+      "state": "Apo",
+      "inputs": [
+        "Prepared protein pocket",
+        "Ligand atom count"
+      ],
+      "representation": [
+        "Atom graph",
+        "Residue graph"
+      ],
+      "adaptation": "Joint pocket adjustment",
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand",
+        "Adjusted pocket"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Pocket must already be located. A denoising path does not establish a physical dynamical trajectory.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Experimental apo–holo pairs support structural transition evaluation.",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        },
+        "state": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13152035/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "apo2mol-pair",
+      "name": "Apo2Mol",
+      "variant": "Pocket extraction from apo–holo pair",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13152035/",
+      "code": "https://github.com/AIDD-LiLab/Apo2Mol",
+      "task": "De novo",
+      "state": "Apo",
+      "inputs": [
+        "Apo protein",
+        "Holo protein",
+        "Reference ligand",
+        "Ligand atom count"
+      ],
+      "representation": [
+        "Atom graph",
+        "Residue graph"
+      ],
+      "adaptation": "Joint pocket adjustment",
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand",
+        "Adjusted pocket"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Holo structure and bound ligand locate/map the apo pocket; generation is conditioned on that mapped apo pocket.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Separate the extraction workflow from prepared-apo inference.",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        },
+        "state": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13152035/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "fraggen-dihedral",
+      "name": "FragGen",
+      "variant": "Dihedral prediction variant",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
+      "code": "https://github.com/OdinZhang/FragGen",
+      "task": "Fragment-based generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Fragment vocabulary"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Variant-specific benchmark results must stay attached to this geometry configuration.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Three geometry variants are explicitly distinguished in the official implementation.",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "fraggen-geomgnn",
+      "name": "FragGen",
+      "variant": "GeomGNN variant",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
+      "code": "https://github.com/OdinZhang/FragGen",
+      "task": "Fragment-based generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Fragment vocabulary"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Variant-specific benchmark results must stay attached to this geometry configuration.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Three geometry variants are explicitly distinguished in the official implementation.",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "fraggen-geomopt",
+      "name": "FragGen",
+      "variant": "GeomOPT variant",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
+      "code": "https://github.com/OdinZhang/FragGen",
+      "task": "Fragment-based generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Fragment vocabulary"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Variant-specific benchmark results must stay attached to this geometry configuration.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Three geometry variants are explicitly distinguished in the official implementation.",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Official README: three model versions; paper geometry handling"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/OdinZhang/FragGen",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "pmdm-denovo",
+      "name": "PMDM",
+      "variant": "De novo / dual diffusion",
+      "paper": "https://www.nature.com/articles/s41467-024-46569-1",
+      "code": "https://github.com/Layne-Huang/PMDM",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Lead optimization is a distinct reported task and is not used to annotate this de novo configuration.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Computational quality metrics and target-conditioned generation are reported.",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Methods: PMDM; Results: molecular quality"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "pmdm-lead",
+      "name": "PMDM",
+      "variant": "Lead optimization / details pending",
+      "paper": "https://www.nature.com/articles/s41467-024-46569-1",
+      "code": "https://github.com/Layne-Huang/PMDM",
+      "task": "Lead optimization",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Reference ligand"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": null,
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Task existence is verified. Which atoms are fixed and which are regenerated is unknown in this record.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Lead optimization is reported separately.",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        },
+        "adaptation": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Lead optimization section"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s41467-024-46569-1",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "pilot-base",
+      "name": "PILOT",
+      "variant": "Pocket-conditioned / unguided",
+      "paper": "https://arxiv.org/abs/2405.14925",
+      "code": "https://github.com/jule-c/PILOT",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Guided sampling capabilities are recorded in their own configuration.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Pocket-conditioned generation is reported.",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; pocket-conditioned generation"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "pilot-guided",
+      "name": "PILOT",
+      "variant": "Multi-objective guidance",
+      "paper": "https://arxiv.org/abs/2405.14925",
+      "code": "https://github.com/jule-c/PILOT",
+      "task": "Property-guided generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Property objectives",
+        "Guidance predictors"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Predictor and objective choices are configuration-dependent; versions remain unknown.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Importance sampling supplies property guidance.",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Abstract; multi-objective importance sampling"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2405.14925",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "pocketflow-denovo",
+      "name": "PocketFlow",
+      "variant": "De novo / knowledge-guided flow",
+      "paper": "https://www.nature.com/articles/s42256-024-00808-8",
+      "code": "https://github.com/Saoge123/PocketFlow",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Normalizing flow + autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "This is the 2024 ligand generator, distinct from the same-name protein-pocket generator and LLM framework.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Selected HAT1/YTHDC1 compounds underwent experimental validation; this does not validate every sample.",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Fig. 1; architecture; experimental applications"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://www.nature.com/articles/s42256-024-00808-8",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "druggps-motif",
+      "name": "DrugGPS",
+      "variant": "Motif-based / subpocket prototypes",
+      "paper": "https://arxiv.org/abs/2305.13997",
+      "code": "https://github.com/zaixizhang/DrugGPS_ICML23",
+      "task": "Fragment-based generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Learned motif vocabulary"
+      ],
+      "representation": [
+        "Atom graph",
+        "Residue graph",
+        "Subpocket prototypes"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Autoregressive",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Learned prototypes are training resources rather than a user-supplied reference ligand.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Out-of-distribution pocket experiments are reported.",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Abstract; hierarchical encoder and motif generation"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2305.13997",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "voxbind-denovo",
+      "name": "VoxBind",
+      "variant": "De novo / walk-jump",
+      "paper": "https://arxiv.org/abs/2405.03961",
+      "code": "https://github.com/Genentech/Voxbind",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Voxel density"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Score-based walk-jump",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Voxel density is a representation; it does not by itself imply an electronic density or physical energy field.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Protein-conditioned voxel generation is demonstrated.",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.03961",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §§4–5; walk-jump description"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "voxbind-seed",
+      "name": "VoxBind",
+      "variant": "Ligand-initialized Langevin chain",
+      "paper": "https://arxiv.org/abs/2405.03961",
+      "code": "https://github.com/Genentech/Voxbind",
+      "task": "Ligand-seeded generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Reference ligand"
+      ],
+      "representation": [
+        "Voxel density"
+      ],
+      "adaptation": "Fixed pocket",
+      "framework": "Score-based walk-jump",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Reference ligand initializes the chain in this configuration. It must not be silently merged with de novo inference.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "A ligand-initialized sampling example is supplied.",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2405.03961",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "README §5: wjs.chain_init=ligand"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://github.com/Genentech/Voxbind",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "sculptdrug-denovo",
+      "name": "SculptDrug",
+      "variant": "De novo / spatial boundaries",
+      "paper": "https://arxiv.org/abs/2511.12489",
+      "code": null,
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph",
+        "Surface constraints"
+      ],
+      "adaptation": null,
+      "framework": "Bayesian flow network",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Surface constraints and the Bayesian flow framework are verified. Exact pocket update and surface preprocessing details remain unknown.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "CrossDocked computational experiments are reported.",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        },
+        "adaptation": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Abstract: boundary block and hierarchical encoder"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2511.12489",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "pidiff-denovo",
+      "name": "PIDiff",
+      "variant": "Physics-informed generation",
+      "paper": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+      "code": null,
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": null,
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Energy-informed generation does not establish calibrated binding free energies or pocket dynamics.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "CrossDocked2020 experiments are reported.",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        },
+        "adaptation": {
+          "status": "unknown",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Abstract; physics-informed model"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "yueldesign-joint",
+      "name": "YuelDesign",
+      "variant": "Joint protein–ligand diffusion",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+      "code": "https://github.com/hust220/yuel_design",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Joint pocket adjustment",
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand",
+        "Adjusted pocket"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Exact movable atom masks and backbone constraints are pending audit; no claim of MD trajectory generation is made.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Generated pocket structural quality is evaluated.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Materials and Methods: molecular generation framework; pocket quality evaluation"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    },
+    {
+      "id": "sefmol-rl",
+      "name": "SeFMol",
+      "variant": "RL-steered semi-flexible ligand",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+      "code": "https://github.com/ispc-lab/SeFMol",
+      "task": "Property-guided generation",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket",
+        "Property objectives"
+      ],
+      "representation": [
+        "Atom graph"
+      ],
+      "adaptation": "Fixed pocket / ligand flexibility",
+      "framework": "Diffusion + reinforcement learning",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "evaluation": null,
+      "notes": "Semi-flexible refers to ligand degrees of freedom in a fixed protein. It is not evidence of protein side-chain or backbone generation.",
+      "limitations": [
+        "Protocol settings and exact data split require further curation. No cross-paper performance ranking is implied."
+      ],
+      "assertions": [
+        {
+          "statement": "Docking, property and interaction analyses are reported.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        },
+        "inputs": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        },
+        "representation": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        },
+        "adaptation": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        },
+        "framework": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Method / abstract"
+        },
+        "outputs": {
+          "status": "reported",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Introduction: semi-flexible optimization for a fixed protein"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Dataset split and release not audited"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082329/",
+          "locator": "Exact score / minimize / dock mode not audited"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.5555/aidd-demo-preprint",
+    "type": "posted-content",
+    "title": ["Synthetic AIDD-Skills preprint fixture"],
+    "relation": {
+      "is-preprint-of": [
+        {"id-type": "doi", "id": "10.5555/aidd-demo-article"}
+      ]
+    }
+  }
+}
