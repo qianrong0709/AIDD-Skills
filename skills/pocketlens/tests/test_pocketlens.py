@@ -142,7 +142,12 @@ class ReviewCatalogTests(unittest.TestCase):
             study = method["study_evidence"]
             self.assertTrue(study["setting"] and study["interpretation"])
             self.assertEqual(study["source"], out["review"])
-        self.assertTrue(all(not row["evaluation"] for row in out["records"]))
+        # Study-level evidence alone cannot populate configuration-level docking modes.
+        for row in out["records"]:
+            if row["evaluation"]:
+                self.assertIn("audit", row)
+                self.assertIn(row["evidence"]["evaluation"]["source"],
+                              {r["source"] for r in row["audit"]["protocol"]["sources"]})
 
     def test_different_pocket_definitions(self):
         rows = result("FLOWR", "--available", "Prepared protein pocket")["records"]
@@ -153,7 +158,7 @@ class ReviewCatalogTests(unittest.TestCase):
         self.assertEqual(3, len(result("OMTRA")["records"]))
 
     def test_unknowns_and_partial_requirements(self):
-        out = result("ED2Mol", "--available", "Prepared protein pocket")
+        out = result("DeCoDe", "--available", "Prepared protein pocket")
         self.assertEqual("partial", out["records"][0]["inventory"]["status"])
         self.assertEqual([], result("DynamicFlow", "--state", "Apo")["records"])
         self.assertEqual({"apo2mol", "dynamicflow", "yueldesign", "flexsbdd"},
@@ -172,6 +177,51 @@ class ReviewCatalogTests(unittest.TestCase):
 
     def test_summary_respects_scope(self):
         out = result("--input-scope", "entrypoint", "--summary")
-        self.assertEqual(29, out["summary"]["configurations"])
+        self.assertEqual(48, out["summary"]["configurations"])
         self.assertEqual(0, out["summary"]["input_scopes"]["paper"])
         self.assertNotIn("records", out)
+
+    def test_four_part_evidence_is_scoped_and_linked(self):
+        out = result("--audit")
+        self.assertEqual(26, out["summary"]["audited"])
+        self.assertEqual({"paper": 7, "entrypoint": 19, "atlas": 0}, out["summary"]["input_scopes"])
+        self.assertEqual(26, len({r["method_id"] for r in out["records"]}))
+        self.assertEqual({"entry", "weights", "split", "protocol"}, set(out["audit_fields"]))
+        for row in out["records"]:
+            audit = row["audit"]
+            for field in out["audit_fields"]:
+                note = audit[field]
+                self.assertIn(note["status"], out["audit_levels"])
+                self.assertTrue(note["detail"] and note["sources"])
+                for src in note["sources"]:
+                    self.assertTrue(src["locator"] and src["source"].startswith("https://"))
+            self.assertEqual(audit["entry"]["status"] == "code_reviewed", row["input_scope"] == "entrypoint")
+        self.assertEqual(15, result("--weights", "file_listed", "--summary")["summary"]["audited"])
+        self.assertFalse(result("MolCRAFT", "--weights", "unverified")["records"])
+
+    def test_route_specific_exceptions(self):
+        out = result("GraphBP", "FLAG", "ED2Mol", "--available", "Prepared protein pocket")
+        missing = {r["name"]: r["inventory"]["missing"] for r in out["records"]}
+        self.assertIn("Reference ligand", missing["GraphBP"])
+        self.assertIn("Reference-derived ligand center", missing["FLAG"])
+        self.assertIn("Pocket center", missing["ED2Mol"])
+        self.assertNotIn("Reference ligand", missing["ED2Mol"])
+        self.assertEqual(["dynamicflow"], [m["id"] for m in result("--search", "6SD9")["methods"]])
+        self.assertEqual("unverified", result("MolCode")["records"][0]["audit"]["entry"]["status"])
+        self.assertIsNone(result("DiffFBDD")["records"][0]["evaluation"])
+
+    def test_combined_audit_filters(self):
+        out = result("--entry", "code_reviewed", "--weights", "file_listed",
+                     "--split", "code_reviewed", "--protocol", "code_reviewed", "--list")
+        self.assertEqual({"irdiff", "kgdiff", "ipdiff", "decompopt", "conditar"},
+                         {r["method_id"] for r in out["records"]})
+        self.assertEqual(["difffbdd"], [r["method_id"] for r in result("--split", "unverified")["records"]])
+        self.assertEqual(17, result("--protocol", "reported", "--summary")["summary"]["audited"])
+
+    def test_audit_markdown_links_and_missing_items(self):
+        output = subprocess.check_output([sys.executable, SCRIPT, "IRDiff", "--audit", "--markdown"], text=True)
+        self.assertIn("test_prompt_ligand_indices_top3.pt", output)
+        self.assertIn("eval_split.py#L", output)
+        self.assertIn("pretrained-IRDiff.pt", output)
+        self.assertIn("No matching configurations", subprocess.check_output(
+            [sys.executable, SCRIPT, "MolCRAFT", "--audit"], text=True))

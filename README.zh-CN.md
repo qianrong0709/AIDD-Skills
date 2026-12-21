@@ -48,7 +48,8 @@ python3 "$pl" --check-text related-work.md --json
 - 只有明确标注为 apo 的配置才会通过 `--state Apo`。建议先查看所有配置，再筛选。未知状态可以用 `--state Unknown` 单独查看。
 - 把 `related-work.md` 换成本地稿件路径。工具会匹配中英文句子中的方法名，是否正确引用仍需看上下文。稿件留在本地。
 - 2026 年 12 月 21 日的目录覆盖综述表 1 的 29 种三维生成方法和 2 种相关方法，另附表 4 的 8 个研究内比较案例。PGMG、ECloudGen 和正文提到的 PocketGPT 单列，均不计入 59 种方法。
-- 74 个配置中，29 个有具体入口的脚本或使用说明，19 个来自原网站，26 个只核查了论文层面的输入条件。最后一类即使匹配了全部已列条件，也会返回 `partial`。仍需核对上游裁剪、预处理和运行依赖。工具不执行生成模型。
+- 74 个配置中，48 个已核对具体入口的脚本或使用说明，19 个保留原网站的输入记录，7 个仍只能确认论文中的输入条件。最后一类即使匹配全部已列条件，也会返回 `partial`。
+- [复现核查记录](skills/pocketlens/references/reproducibility.md)覆盖原先仅有论文输入条件的 [26 个配置](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed)。运行 `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` 可汇总代码入口、模型权重、数据划分和评估协议的证据。权重文件可见不代表已加载或可复现。其余 48 个配置未纳入本轮核查。
 
 [按四类浏览方法索引](skills/pocketlens/references/method-index.md) · [在线筛选和对比](https://qianrong0709.github.io/PocketLens/#/methods) · [离线数据](skills/pocketlens/references/atlas.json)
 

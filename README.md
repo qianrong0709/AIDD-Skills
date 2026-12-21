@@ -73,7 +73,9 @@ python3 skills/pocketlens/scripts/pocketlens.py --check-text related-work.md --t
 
 The 2026-12-21 catalog maps 29 core methods and two related approaches to Table 1 of the review. Table 4 adds study context for eight methods. PGMG, ECloudGen and PocketGPT are listed separately because a molecular string still needs a bound pose.
 
-Each input list is tied to a configuration. Of the 74 configurations, 29 link to specific instructions or source code, 19 preserve the original Atlas records and 26 describe paper-level conditions. A complete match to the last group returns `partial`. Check the upstream pocket definition and runtime dependencies. No model execution is implied.
+Of 74 configurations, 48 have input requirements tied to specific entry points or instructions, 19 retain the original Atlas evidence and seven have paper-level conditions only. Even a full input match on a paper-level record returns `partial`.
+
+[Reproducibility notes](skills/pocketlens/references/reproducibility.md) cover the 26 configurations that previously had only paper-level inputs. [Explore those 26](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed) or run `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary`. Each entry links to evidence for inference, weights, split and evaluation. A checkpoint listing does not establish that the model runs. The other 48 configurations are outside this review.
 
 Use a local manuscript path for `related-work.md`. Name matches need manual citation review.
 

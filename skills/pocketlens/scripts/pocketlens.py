@@ -5,6 +5,7 @@ import json
 import re
 import unicodedata
 from pathlib import Path
+from collections import Counter
 
 ATLAS = Path(__file__).resolve().parents[1] / "references" / "atlas.json"
 
@@ -78,9 +79,39 @@ def table(rows, atlas):
     print()
 
 
+def report_audits(rows, atlas, markdown=False):
+    for row in rows:
+        audit = row["audit"]
+        name = f"{row['name']} · {row['variant']}"
+        print(f"### {name}" if markdown else name)
+        print()
+        for key, label in atlas["audit_fields"].items():
+            field = audit[key]
+            status = atlas["audit_levels"][field["status"]]
+            lead = f"**{label}**" if markdown else label
+            print(f"{lead} ({status}) · {field['detail']}")
+            print()
+            for ref in field["sources"]:
+                url, loc = ref["source"], ref["locator"]
+                print(f"- [{loc}]({url})" if markdown else f"  {loc} · {url}")
+            print()
+    if rows:
+        print("File listings establish visibility only. No checkpoint was loaded or model reproduced.")
+        print()
+
+
 def run(args=None, atlas_path=ATLAS):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("methods", nargs="*", help="exact method names or configuration IDs")
+    p.add_argument("--audit", action="store_true", help="show only configurations with four-part reproducibility notes")
+    p.add_argument("--entry", choices=("code_reviewed", "on_request", "unverified"),
+                   help="inference entry evidence within the audited configurations")
+    p.add_argument("--split", choices=("code_reviewed", "reported", "partial", "unverified"),
+                   help="dataset split evidence within the audited configurations")
+    p.add_argument("--protocol", choices=("code_reviewed", "reported", "partial", "unverified"),
+                   help="evaluation evidence within the audited configurations")
+    p.add_argument("--weights", choices=("file_listed", "documented", "partial", "unverified"),
+                   help="weight evidence within the audited configurations")
     p.add_argument("--summary", action="store_true", help="count distinct methods and configurations after filtering")
     p.add_argument("--family", choices=("geometry", "semantic", "reformulation", "adaptability"))
     p.add_argument("--table", type=int, choices=(1, 4), help="review table membership by method")
@@ -129,8 +160,16 @@ def run(args=None, atlas_path=ATLAS):
 
     exact_search = opt.search and any(folded(opt.search) in ids(row) for row in records)
 
+    audit_filters = {k: getattr(opt, k) for k in atlas["audit_fields"] if getattr(opt, k)}
+    show_audit = opt.audit or bool(audit_filters)
+
     def check(row):
         if wants and not (wants & ids(row)):
+            return False
+        audit = row.get("audit")
+        if show_audit and not audit:
+            return False
+        if any(audit[k]["status"] != v for k, v in audit_filters.items()):
             return False
         method = methods[row["method_id"]]
         if opt.table and opt.table not in (method["review"] or {}).get("tables", []):
@@ -146,6 +185,8 @@ def run(args=None, atlas_path=ATLAS):
         if exact_search:
             return folded(opt.search) in ids(row)
         terms = [method["title"], method["summary"], *method["aliases"], *(row.get(k) for k in fields)]
+        if audit:
+            terms.extend(audit[k]["detail"] for k in atlas["audit_fields"])
         return not opt.search or any(folded(opt.search) in folded(str(v or "")) for v in terms)
 
     selected = [row for row in records if check(row)]
@@ -154,6 +195,8 @@ def run(args=None, atlas_path=ATLAS):
 
     def present(row):
         out = {k: row.get(k) for k in ("id", "method_id", "name", "variant", "task", "state", "family", "input_scope")} if opt.list else dict(row)
+        if opt.list and "audit" in row:
+            out["audit_status"] = {k: row["audit"][k]["status"] for k in atlas["audit_fields"]}
         if inventory is not None:
             inputs = row.get("inputs")
             missing = None if not inputs else [i for i in inputs if folded(i) not in inventory]
@@ -174,10 +217,15 @@ def run(args=None, atlas_path=ATLAS):
         "input_scopes": {k: sum(r["input_scope"] == k for r in selected) for k in atlas["input_scopes"]},
         "review_tables": {str(t): sum(t in (m["review"] or {}).get("tables", []) for m in matched) for t in (1, 4)},
     }
+    audits = [row["audit"] for row in selected if "audit" in row]
+    summary["audited"] = len(audits)
+    summary["audit_status"] = {
+        k: dict(Counter(a[k]["status"] for a in audits)) for k in atlas["audit_fields"]
+    }
     related = [m for m in atlas["related"] if (not wants or {folded(m["id"]), folded(m["name"])} & wants)
                and (not opt.table or opt.table in m["review"]["tables"])
                and (not opt.search or folded(opt.search) in folded(m["name"] + " " + m["title"]))]
-    if any([opt.family, opt.representation, opt.input_scope, opt.task, opt.state, opt.adaptation]):
+    if any([show_audit, opt.family, opt.representation, opt.input_scope, opt.task, opt.state, opt.adaptation]):
         related = []
     unmatched = [n for n in unmatched if not any(folded(n) in {folded(m["id"]), folded(m["name"])} for m in related)]
     summary["related_outside_count"] = len(related)
@@ -188,6 +236,10 @@ def run(args=None, atlas_path=ATLAS):
             print(f"{len(matched)} methods · {len(selected)} configurations · {len(related)} related works outside count")
             for key in ("families", "input_scopes", "review_tables"):
                 print(key, " | ".join(f"{k} = {v}" for k, v in summary[key].items()))
+            if audits:
+                print(f"Audited configurations = {len(audits)}")
+                for k, counts in summary["audit_status"].items():
+                    print(k, " | ".join(f"{tag} = {n}" for tag, n in counts.items()))
             if unmatched:
                 print("Unmatched requests:", ", ".join(unmatched))
         return 0
@@ -196,15 +248,21 @@ def run(args=None, atlas_path=ATLAS):
     output.update({"records": [present(row) for row in selected],
                    "unmatched_requests": unmatched, "filtered_configurations": excluded,
                    "checks": comparison_checks(selected)})
+    if audits:
+        output["checks"].append("Inspect entry, weights, split and protocol separately. File listings do not verify execution.")
     if opt.json:
         print(json.dumps(output, indent=2, ensure_ascii=False))
     else:
         if opt.list:
             print("Input labels:", ", ".join(atlas["input_labels"]))
+        if show_audit and not opt.list:
+            report_audits(output["records"], atlas, opt.markdown)
         if opt.markdown and selected:
             table(output["records"], atlas)
         for item in ([] if opt.markdown else output["records"]):
             line = " | ".join(str(item.get(k) or "unknown") for k in ("id", "name", "task", "state", "input_scope"))
+            if "audit_status" in item:
+                line += " | " + " · ".join(f"{k}={v}" for k, v in item["audit_status"].items())
             print(line)
             if not opt.list:
                 print("  Setting:", item["variant"])
