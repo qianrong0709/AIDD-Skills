@@ -1,0 +1,67 @@
+{
+  "before": {
+    "schema": 1,
+    "demo": true,
+    "papers": [
+      {
+        "title": "Example A · Pocket-conditioned molecular generation",
+        "doi": "10.0000/demo-preprint",
+        "source": "Example preprint server",
+        "version": "1",
+        "date": "2026-01-01",
+        "type": "posted-content"
+      }
+    ],
+    "repositories": [
+      {
+        "repo": "example/aidd-demo",
+        "release": null,
+        "assets": []
+      }
+    ]
+  },
+  "after": {
+    "schema": 1,
+    "demo": true,
+    "papers": [
+      {
+        "title": "Example A · Pocket-conditioned molecular generation",
+        "doi": "10.0000/demo-preprint",
+        "source": "Example preprint server",
+        "version": "2",
+        "date": "2026-03-15",
+        "type": "posted-content",
+        "published": [
+          "10.0000/demo-journal"
+        ]
+      },
+      {
+        "title": "Example B · Molecular generation under matched pocket conditions",
+        "doi": "10.0000/demo-journal",
+        "source": "Example journal",
+        "date": "2026-05-15",
+        "type": "journal-article",
+        "preprints": [
+          "10.0000/demo-preprint"
+        ]
+      },
+      {
+        "doi": "10.0000/negative",
+        "title": "A survey of solar panels"
+      },
+      {
+        "doi": "10.0000/correction",
+        "title": "Correction: Molecular generation in examples"
+      }
+    ],
+    "repositories": [
+      {
+        "repo": "example/aidd-demo",
+        "release": "v1.0-demo",
+        "assets": [
+          "demo-table.csv"
+        ]
+      }
+    ]
+  }
+}

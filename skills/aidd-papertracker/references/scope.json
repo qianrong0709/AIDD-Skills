@@ -1,0 +1,163 @@
+{
+  "source": "https://github.com/qianrong0709/notion-arxiv-digest/blob/11fb3287fa172bbdfff89e799fc43b45d967cc01/daily_paper.py",
+  "journals": {
+    "Chemical Reviews": [
+      "0009-2665",
+      "1520-6890"
+    ],
+    "Journal of Medicinal Chemistry": [
+      "0022-2623",
+      "1520-4804"
+    ],
+    "Journal of Chemical Information and Modeling": [
+      "1549-9596",
+      "1549-960X"
+    ],
+    "Journal of the American Chemical Society": [
+      "0002-7863",
+      "1520-5126"
+    ],
+    "Nature": [
+      "0028-0836",
+      "1476-4687"
+    ],
+    "Nature Reviews Drug Discovery": [
+      "1474-1776",
+      "1474-1784"
+    ],
+    "Nature Reviews Chemistry": [
+      "2397-3358"
+    ],
+    "Nature Machine Intelligence": [
+      "2522-5839"
+    ],
+    "Nature Computational Science": [
+      "2662-8457"
+    ],
+    "Nature Communications": [
+      "2041-1723"
+    ],
+    "Nature Medicine": [
+      "1078-8956",
+      "1546-170X"
+    ],
+    "Nature Biotechnology": [
+      "1087-0156",
+      "1546-1696"
+    ],
+    "Nature Methods": [
+      "1548-7091",
+      "1548-7105"
+    ],
+    "Science": [
+      "0036-8075",
+      "1095-9203"
+    ],
+    "Science Advances": [
+      "2375-2548"
+    ],
+    "Advanced Science": [
+      "2198-3844"
+    ],
+    "Proceedings of the National Academy of Sciences": [
+      "0027-8424",
+      "1091-6490"
+    ],
+    "Chemical Science": [
+      "2041-6520",
+      "2041-6539"
+    ],
+    "Chemical Society Reviews": [
+      "0306-0012",
+      "1460-4744"
+    ],
+    "Digital Discovery": [
+      "2635-098X"
+    ],
+    "Journal of Cheminformatics": [
+      "1758-2946"
+    ],
+    "Bioinformatics": [
+      "1367-4803",
+      "1460-2059"
+    ]
+  },
+  "core_keywords": [
+    "drug discovery",
+    "drug design",
+    "AIDD",
+    "de novo drug design",
+    "lead optimization",
+    "hit discovery",
+    "molecular design",
+    "molecule design",
+    "molecular generation",
+    "molecule generation",
+    "molecular generative",
+    "generative molecular",
+    "de novo molecular generation",
+    "3d molecular generation",
+    "pocket-conditioned",
+    "molecular optimization",
+    "molecule optimization",
+    "molecular property prediction",
+    "molecular representation learning",
+    "molecular foundation model",
+    "protein-ligand",
+    "binding affinity",
+    "binding pose",
+    "drug-target affinity",
+    "drug-target interaction",
+    "molecular docking",
+    "virtual screening",
+    "ADMET",
+    "ADME",
+    "QSAR",
+    "activity prediction",
+    "toxicity prediction",
+    "protein design",
+    "protein generation",
+    "antibody design",
+    "nanobody design",
+    "binder design",
+    "inverse folding",
+    "peptide design",
+    "peptide generation",
+    "peptide optimization",
+    "AI peptide design",
+    "AlphaFold",
+    "Boltz",
+    "Chai",
+    "ESM",
+    "RFdiffusion",
+    "ProteinMPNN"
+  ],
+  "compound_keyword_patterns": {
+    "ai peptide design": [
+      "\\bpeptides?\\b",
+      "\\b(?:design(?:s|ed|ing)?|generat(?:e[sd]?|ing|ion|ive)|optimi[sz](?:e[sd]?|ing|ation))\\b",
+      "\\b(?:ai|artificial intelligence|(?:machine|deep|reinforcement)[ -]learning|generative|(?:large )?language models?|diffusion(?: models?|[- ](?:based|guided|driven))|flow matching|neural[- ]networks?|transformers?)\\b"
+    ]
+  },
+  "excluded_title_prefixes": [
+    "correction:",
+    "correction to ",
+    "erratum ",
+    "corrigendum:",
+    "corrigendum to ",
+    "publisher correction:",
+    "author correction:",
+    "erratum:",
+    "retraction:",
+    "retraction note:",
+    "retracted:",
+    "expression of concern:"
+  ],
+  "model_patterns": {
+    "alphafold": "alphafold(?: ?\\d+| ?multimer)?",
+    "boltz": "boltz(?: ?\\d+)?",
+    "chai": "chai(?: ?\\d+)?",
+    "esm": "esm(?: ?\\d+|fold)?",
+    "rfdiffusion": "rfdiffusion(?:aa| ?\\d+)?"
+  }
+}

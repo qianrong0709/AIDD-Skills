@@ -62,3 +62,42 @@ class PocketLensTests(unittest.TestCase):
             path.write_text("Only OtherApo2Mol appears.", encoding="utf-8")
             out = result("Apo2Mol", "--check-text", str(path))
             self.assertTrue(all(not row.get("method_name_mentioned") for row in out["records"]))
+
+    def test_bilingual_mentions_and_boundaries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "notes.md"
+            path.write_text("比较Ａｐｏ２Ｍｏｌ与TargetDiff-based，非OtherMolCRAFT。", encoding="utf-8")
+            rows = result("Apo2Mol", "TargetDiff", "MolCRAFT", "--check-text", path)["records"]
+            names = {r["name"] for r in rows if r["method_name_mentioned"]}
+            self.assertEqual(names, {"Apo2Mol", "TargetDiff"})
+
+    def test_extended_catalog_traceability(self):
+        rows = result()["records"]
+        self.assertGreaterEqual(len({r["name"] for r in rows}), 16)
+        self.assertGreaterEqual(len({r["id"] for r in rows}), 23)
+        for row in rows:
+            for key in ("inputs", "task", "framework", "adaptation", "state", "evaluation"):
+                ref = row["evidence"][key]
+                self.assertTrue(ref["source"].startswith("https://"))
+                self.assertTrue(ref["locator"])
+                if ref["status"] == "unknown":
+                    self.assertIsNone(row[key])
+
+    def test_entry_points_and_inventory(self):
+        out = result("TargetDiff", "MolCRAFT", "DiffSBDD", "--available", "Prepared protein pocket")
+        gaps = {r["id"]: r["inventory"]["missing"] for r in out["records"]}
+        self.assertEqual(gaps["targetdiff-pocket"], [])
+        self.assertIn("Reference ligand", gaps["molcraft-pdb"])
+        self.assertIn("Pocket residue IDs", gaps["diffsbdd-residues"])
+        self.assertIn("Reference ligand", gaps["diffsbdd-ref"])
+        self.assertTrue(any("Scoring protocol" in msg for msg in out["checks"]))
+
+    def test_task_and_filter_diagnostics(self):
+        self.assertIn("Separate tasks", result("PMDM")["checks"][0])
+        self.assertIn("molcraft-pdb", result("MolCRAFT", "--state", "Apo")["filtered_configurations"])
+        self.assertEqual("targetdiff-pocket", result("TargetDiff", "--state", "Unknown")["records"][0]["id"])
+
+    def test_markdown_has_source_links(self):
+        md = subprocess.check_output([sys.executable, SCRIPT, "DiffSBDD", "--markdown"], text=True)
+        self.assertIn("diffsbdd-residues", md)
+        self.assertIn("[Inputs](https://github.com/", md)

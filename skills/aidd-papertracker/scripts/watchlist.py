@@ -80,6 +80,7 @@ def compare(dois, state, lookup):
         journal_type_new = paper_type == "journal-article" and paper_type not in old_types
         # Missing fields or removed metadata are not downgrades. Preserve evidence already seen.
         papers[doi] = {
+            **(previous or {}),
             "seen_types": sorted(old_types | ({paper_type} if isinstance(paper_type, str) else set())),
             "seen_relations": [list(p) for p in sorted(old_relations | relations.keys())],
         }
@@ -91,7 +92,7 @@ def compare(dois, state, lookup):
                                       "new_relations": [relations[p] for p in new_relations]})
         else:
             report["unchanged"].append(doi)
-    return report, {"schema_version": SCHEMA, "papers": papers}
+    return report, {**state, "papers": papers}
 
 
 def save_atomic(path, state):

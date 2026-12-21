@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIDD PaperTracker"
+  short_description: "Find AIDD papers and track versions and code releases"
+  default_prompt: "Use $aidd-papertracker to find recent studies on pocket-conditioned generation and verify publications and code releases."

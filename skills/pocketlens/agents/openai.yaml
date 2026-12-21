@@ -1,0 +1,4 @@
+interface:
+  display_name: "PocketLens"
+  short_description: "Compare 3D pocket generation methods and audit inputs"
+  default_prompt: "Use $pocketlens to compare MolCRAFT, TargetDiff, DiffSBDD and Apo2Mol with evidence for each inference requirement."

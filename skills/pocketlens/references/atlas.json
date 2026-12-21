@@ -244,8 +244,14 @@
           "status": "unknown",
           "source": "https://github.com/AIDD-LiLab/Apo2Mol",
           "locator": "Exact score / minimize / dock mode not audited"
+        },
+        "size_rule": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.1; paper §§4–5"
         }
-      }
+      },
+      "size_rule": "Ligand atom count supplied (provenance to verify)"
     },
     {
       "id": "apo2mol-pair",
@@ -329,8 +335,14 @@
           "status": "unknown",
           "source": "https://github.com/AIDD-LiLab/Apo2Mol",
           "locator": "Exact score / minimize / dock mode not audited"
+        },
+        "size_rule": {
+          "status": "reported",
+          "source": "https://github.com/AIDD-LiLab/Apo2Mol",
+          "locator": "README §5.2"
         }
-      }
+      },
+      "size_rule": "Ligand atom count supplied (provenance to verify)"
     },
     {
       "id": "fraggen-dihedral",
@@ -1544,6 +1556,409 @@
           "locator": "Exact score / minimize / dock mode not audited"
         }
       }
+    },
+    {
+      "id": "molcraft-pdb",
+      "name": "MolCRAFT",
+      "variant": "Whole PDB + SDF wrapper",
+      "paper": "https://arxiv.org/abs/2404.12141",
+      "code": "https://github.com/GenSI-THUAIR/MolCRAFT",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Protein structure",
+        "Reference ligand"
+      ],
+      "representation": [
+        "Atom coordinates and features"
+      ],
+      "framework": "Bayesian flow network",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "size_rule": "Prior in the PDB entry point",
+      "adaptation": "Fixed pocket",
+      "evaluation": null,
+      "notes": "The SDF locates the pocket. Separate this use from atom count. The training/test parser has a different default.",
+      "limitations": [
+        "Scope limited to this public entry point. Upstream structure state, split and exact scoring settings require verification."
+      ],
+      "assertions": [
+        {
+          "statement": "Pocket extraction",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/sample_for_pocket.py#L42-L67",
+          "locator": "L42-L67"
+        },
+        {
+          "statement": "PDB wrapper default",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/sample_for_pocket.py#L98-L122",
+          "locator": "L98-L122"
+        },
+        {
+          "statement": "Separate parser, not the PDB entry point",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/train_bfn.py#L212",
+          "locator": "L212"
+        },
+        {
+          "statement": "Conditioning in the BFN sampling loop",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/core/models/bfn4sbdd.py#L441-L543",
+          "locator": "L441-L543"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "code_reviewed",
+          "source": "https://arxiv.org/abs/2404.12141",
+          "locator": "Abstract and problem statement"
+        },
+        "inputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/sample_for_pocket.py#L42-L67",
+          "locator": "Pocket extraction"
+        },
+        "outputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/sample_for_pocket.py#L265-L271",
+          "locator": "PDB wrapper output"
+        },
+        "size_rule": {
+          "status": "code_reviewed",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/sample_for_pocket.py#L98-L122",
+          "locator": "PDB wrapper default"
+        },
+        "framework": {
+          "status": "code_reviewed",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/core/models/bfn4sbdd.py#L441-L543",
+          "locator": "Conditioning in the BFN sampling loop"
+        },
+        "adaptation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/core/models/bfn4sbdd.py#L441-L543",
+          "locator": "Conditioning in the BFN sampling loop"
+        },
+        "representation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/GenSI-THUAIR/MolCRAFT/blob/743dfb5198c44ca0cec180822bd54258f9d386f1/MolCRAFT/core/models/bfn4sbdd.py#L441-L543",
+          "locator": "Conditioning in the BFN sampling loop"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2404.12141",
+          "locator": "Unverified for the selected entry point"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2404.12141",
+          "locator": "Unverified for the selected entry point"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://arxiv.org/abs/2404.12141",
+          "locator": "Unverified for the selected entry point"
+        }
+      },
+      "origin": "AIDD-Skills code review"
+    },
+    {
+      "id": "targetdiff-pocket",
+      "name": "TargetDiff",
+      "variant": "Prepared pocket with supplied sampling.yml",
+      "paper": "https://openreview.net/forum?id=kJqXEPXMsE0",
+      "code": "https://github.com/guanjq/targetdiff",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Prepared protein pocket"
+      ],
+      "representation": [
+        "Atom coordinates and features"
+      ],
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "size_rule": "Pocket geometry prior",
+      "adaptation": "Fixed pocket",
+      "evaluation": null,
+      "notes": "The wrapper reads an already localized PDB. How that file was cropped is not known. The alternative ref setting uses reference counts.",
+      "limitations": [
+        "Scope limited to this public entry point. Upstream structure state, split and exact scoring settings require verification."
+      ],
+      "assertions": [
+        {
+          "statement": "Prepared PDB and empty ligand fields",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_for_pocket.py#L18-L85",
+          "locator": "L18-L85"
+        },
+        {
+          "statement": "Example configuration",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/configs/sampling.yml#L4-L10",
+          "locator": "L4-L10"
+        },
+        {
+          "statement": "Prior vs reference size",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_diffusion.py#L47-L56",
+          "locator": "L47-L56"
+        },
+        {
+          "statement": "Sampling loop",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/models/molopt_score_model.py#L634-L704",
+          "locator": "L634-L704"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_for_pocket.py#L18-L85",
+          "locator": "Prepared PDB and empty ligand fields"
+        },
+        "inputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_for_pocket.py#L18-L85",
+          "locator": "Prepared PDB and empty ligand fields"
+        },
+        "outputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_for_pocket.py#L18-L85",
+          "locator": "Prepared PDB and empty ligand fields"
+        },
+        "size_rule": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/configs/sampling.yml#L4-L10",
+          "locator": "Example configuration"
+        },
+        "framework": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/models/molopt_score_model.py#L634-L704",
+          "locator": "Sampling loop"
+        },
+        "adaptation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/models/molopt_score_model.py#L634-L704",
+          "locator": "Sampling loop"
+        },
+        "representation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/models/molopt_score_model.py#L634-L704",
+          "locator": "Sampling loop"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://openreview.net/forum?id=kJqXEPXMsE0",
+          "locator": "Unverified for the selected entry point"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://openreview.net/forum?id=kJqXEPXMsE0",
+          "locator": "Unverified for the selected entry point"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://openreview.net/forum?id=kJqXEPXMsE0",
+          "locator": "Unverified for the selected entry point"
+        }
+      },
+      "origin": "AIDD-Skills code review"
+    },
+    {
+      "id": "diffsbdd-residues",
+      "name": "DiffSBDD",
+      "variant": "Conditional full atom / residue-defined pocket",
+      "paper": "https://doi.org/10.1038/s43588-024-00737-x",
+      "code": "https://github.com/arneschneuing/DiffSBDD",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Protein structure",
+        "Pocket residue IDs"
+      ],
+      "representation": [
+        "Atom coordinates and features"
+      ],
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "size_rule": "Conditional on pocket size unless overridden",
+      "adaptation": "Fixed pocket",
+      "evaluation": null,
+      "notes": "A residue list defines the pocket. Its provenance still needs checking. This row covers the conditional checkpoint only.",
+      "limitations": [
+        "Scope limited to this public entry point. Upstream structure state, split and exact scoring settings require verification."
+      ],
+      "assertions": [
+        {
+          "statement": "Conditional full-atom checkpoints and de novo input options",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/README.md#L80-L113",
+          "locator": "L80-L113"
+        },
+        {
+          "statement": "Pocket selection and conditional size distribution",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L781-L808",
+          "locator": "L781-L808"
+        },
+        {
+          "statement": "Conditional branch, not joint inpainting",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "L812-L844"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/README.md#L80-L113",
+          "locator": "Conditional full-atom checkpoints and de novo input options"
+        },
+        "inputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L781-L808",
+          "locator": "Residue selection or reference-based pocket selection"
+        },
+        "outputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/README.md#L80-L113",
+          "locator": "Conditional full-atom checkpoints and de novo input options"
+        },
+        "size_rule": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L781-L808",
+          "locator": "Pocket selection and conditional size distribution"
+        },
+        "framework": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "Conditional branch, not joint inpainting"
+        },
+        "adaptation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "Conditional branch, not joint inpainting"
+        },
+        "representation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "Conditional branch, not joint inpainting"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://doi.org/10.1038/s43588-024-00737-x",
+          "locator": "Unverified for the selected entry point"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://doi.org/10.1038/s43588-024-00737-x",
+          "locator": "Unverified for the selected entry point"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://doi.org/10.1038/s43588-024-00737-x",
+          "locator": "Unverified for the selected entry point"
+        }
+      },
+      "origin": "AIDD-Skills code review"
+    },
+    {
+      "id": "diffsbdd-ref",
+      "name": "DiffSBDD",
+      "variant": "Conditional full atom / reference-defined pocket",
+      "paper": "https://doi.org/10.1038/s43588-024-00737-x",
+      "code": "https://github.com/arneschneuing/DiffSBDD",
+      "task": "De novo",
+      "state": null,
+      "inputs": [
+        "Protein structure",
+        "Reference ligand"
+      ],
+      "representation": [
+        "Atom coordinates and features"
+      ],
+      "framework": "Diffusion",
+      "outputs": [
+        "3D ligand"
+      ],
+      "dataset": null,
+      "size_rule": "Conditional on pocket size unless overridden",
+      "adaptation": "Fixed pocket",
+      "evaluation": null,
+      "notes": "A reference ligand defines the pocket. Compare with the separate residue-list entry.",
+      "limitations": [
+        "Scope limited to this public entry point. Upstream structure state, split and exact scoring settings require verification."
+      ],
+      "assertions": [
+        {
+          "statement": "Conditional full-atom checkpoints and de novo input options",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/README.md#L80-L113",
+          "locator": "L80-L113"
+        },
+        {
+          "statement": "Pocket selection and conditional size distribution",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L781-L808",
+          "locator": "L781-L808"
+        },
+        {
+          "statement": "Conditional branch, not joint inpainting",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "L812-L844"
+        }
+      ],
+      "evidence": {
+        "task": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/README.md#L80-L113",
+          "locator": "Conditional full-atom checkpoints and de novo input options"
+        },
+        "inputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L781-L808",
+          "locator": "Residue selection or reference-based pocket selection"
+        },
+        "outputs": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/README.md#L80-L113",
+          "locator": "Conditional full-atom checkpoints and de novo input options"
+        },
+        "size_rule": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L781-L808",
+          "locator": "Pocket selection and conditional size distribution"
+        },
+        "framework": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "Conditional branch, not joint inpainting"
+        },
+        "adaptation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "Conditional branch, not joint inpainting"
+        },
+        "representation": {
+          "status": "code_reviewed",
+          "source": "https://github.com/arneschneuing/DiffSBDD/blob/5d0d38d16c8932a0339fd2ce3f67ade98bbdff27/lightning_modules.py#L812-L844",
+          "locator": "Conditional branch, not joint inpainting"
+        },
+        "state": {
+          "status": "unknown",
+          "source": "https://doi.org/10.1038/s43588-024-00737-x",
+          "locator": "Unverified for the selected entry point"
+        },
+        "dataset": {
+          "status": "unknown",
+          "source": "https://doi.org/10.1038/s43588-024-00737-x",
+          "locator": "Unverified for the selected entry point"
+        },
+        "evaluation": {
+          "status": "unknown",
+          "source": "https://doi.org/10.1038/s43588-024-00737-x",
+          "locator": "Unverified for the selected entry point"
+        }
+      },
+      "origin": "AIDD-Skills code review"
     }
-  ]
+  ],
+  "supplement_checked": "2026-12-20",
+  "review": "https://doi.org/10.1039/D6DD00558F"
 }

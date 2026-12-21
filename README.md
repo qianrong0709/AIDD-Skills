@@ -1,36 +1,93 @@
 # AIDD-Skills
 
-Agent skills for reproducible AI-driven drug discovery research. Track papers from preprint to publication and compare pocket-based 3D molecular generation methods with source-linked evidence.
+**Which baselines can use the inputs I have? Has the preprint I cited appeared in a journal?**
 
-两个可以独立使用的科研技能：PaperTracker 追踪论文版本，PocketLens 核对方法的任务设定和推理条件。两者都不需要付费 API 或 Notion 账号。
+[中文说明](README.zh-CN.md) · [Compare four methods](examples/compare.md) · [Trace a preprint](examples/paper.md) · [Roadmap](#roadmap)
 
-| Skill | What it does | Status |
+Two independent agent skills for AI-driven drug discovery. Run the Python tools directly or ask an agent to interpret the evidence. Both work without paid API keys or a Notion account.
+
+| Skill | Question it helps answer | Coverage |
 | --- | --- | --- |
-| [PocketLens](skills/pocketlens/SKILL.md) | Compare 19 task configurations across 13 methods, including their inference inputs and evidence. | Available |
-| [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | Look up papers, track a local DOI watchlist, and report newly observed publication and version links. | Available |
-| AIDD-Eval | Audit comparability and denominators in molecular-generation evaluations. | Planned |
-| AIDD-DataCheck | Check dataset overlap and whether a split supports the intended generalization claim. | Planned |
+| [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | Did this preprint appear in a journal? Has its code changed since my last check? | 22 journals, bioRxiv, ChemRxiv, public GitHub metadata |
+| [PocketLens](skills/pocketlens/SKILL.md) | Which baselines can use my pocket inputs? What information did the authors supply? | 16 methods, 23 configurations, field-level references |
 
-## Use in Codex
+## Try both offline
 
-Ask Codex:
+Use Python 3.10 or newer. No pip installation is needed. Run from the repository root.
+
+```sh
+git clone https://github.com/qianrong0709/AIDD-Skills.git
+cd AIDD-Skills
+python3 skills/aidd-papertracker/scripts/papers.py demo
+python3 skills/pocketlens/scripts/pocketlens.py MolCRAFT TargetDiff DiffSBDD Apo2Mol --task "De novo" --markdown
+```
+
+The PaperTracker demo uses fictional records. PocketLens uses a curated snapshot of published methods.
+
+## Add to an agent
+
+In Codex, ask for both skills or select one directory.
 
 > Use `$skill-installer` to install `skills/pocketlens` and `skills/aidd-papertracker` from `qianrong0709/AIDD-Skills`, branch `main`.
 
-Start a new session to pick up the installed skills. Try these prompts:
+Start a new session. For another compatible agent, copy the complete skill folders into the agent's skills directory or use the [skills CLI](https://github.com/vercel-labs/skills).
 
-- **`$pocketlens`** Compare Apo2Mol's apo-input and reference-assisted settings. What extra information does each use? Cite the source for each setting.
-- **`$aidd-papertracker`** Compare my DOI watchlist against my saved snapshot. Show only new deposited links, and list any checks that could not be verified separately.
+```sh
+npx skills add qianrong0709/AIDD-Skills --skill pocketlens
+npx skills add qianrong0709/AIDD-Skills --skill aidd-papertracker
+```
 
-The [PaperTracker offline demo](skills/aidd-papertracker/references/watchlist.md) shows a first run, a newly deposited publication link, and a repeat run with no new changes.
+## AIDD-PaperTracker
 
-You can also run the Python tools directly; see each skill's instructions. No accounts or credentials are needed; a live literature lookup requires access to the public metadata provider. PocketLens compares reported evidence, not newly run benchmarks. PaperTracker reports what its sources establish; an absent link is not proof that a paper is unpublished.
+> `$aidd-papertracker` Find studies on pocket-conditioned generation from the last week. Separate preprints from journal articles, link the evidence, and flag any missing sources.
 
-## Related projects
+```sh
+pt=skills/aidd-papertracker/scripts
+python3 "$pt/tracker.py" 10.1039/D6DD00558F
+python3 "$pt/papers.py" watch --doi 10.1101/2023.08.02.551720 --follow
+out=$(mktemp -d)
+python3 "$pt/papers.py" discover --days 7 --topic "molecular generation" --save "$out/reading.json"
+python3 "$pt/papers.py" import "$out/reading.json" --format csv > "$out/reading.csv"
+```
 
-- [PocketLens atlas](https://github.com/qianrong0709/PocketLens) and its companion [Digital Discovery review](https://doi.org/10.1039/D6DD00558F).
-- [Notion paper digest](https://github.com/qianrong0709/notion-arxiv-digest), a separate feed-discovery and Notion workflow. AIDD-Skills does not change or depend on that workflow. Use the digest to find newly published papers, and PaperTracker to verify a particular paper or relation.
+- For a fixed list of DOIs, keep using [watchlist.py](skills/aidd-papertracker/references/watchlist.md). Its state keeps confirmed evidence through outages and prevents duplicate alerts. Use separate paths for this state and the new multi-source snapshots.
+- Discovery uses [48 screening entries](skills/aidd-papertracker/references/scope.json) derived from [AIDD Paper Digest](https://github.com/qianrong0709/notion-arxiv-digest). Repeated `--topic` values replace the default keywords. Review hits in context. The optional `--focused` filter requires both computational and biomedical cues and can miss relevant work.
+- Track explicit public identifiers. Use `--save first.json`, then repeat the same query with `--previous first.json --save second.json` in a private folder. Each watch command runs once. No account writes or background jobs are enabled.
+- Missing metadata cannot rule out publication. Distinct DOI records can describe the same study. Abstracts and release tags alone cannot establish changes in experiments. See the [worked example](examples/paper.md).
+- Public lookups contact Crossref, bioRxiv and GitHub as needed. Topics are screened locally. The multi-source CLI returns exit code 2 with a partial report if coverage is incomplete. Check [sources, dates and limits](skills/aidd-papertracker/references/sources.md).
 
-## Contributing
+## PocketLens
 
-For a method record, include direct evidence for the particular task configuration and distinguish reported facts from missing details. For a paper relationship, include a DOI and provider evidence; a similar title alone is not enough. Keep tests offline and avoid adding unpublished manuscripts, credentials or local data.
+> `$pocketlens` I have a localized apo pocket and a ligand atom count. Which baselines need extra information? Distinguish pocket selection from ligand initialization.
+
+```sh
+python3 skills/pocketlens/scripts/pocketlens.py --list
+python3 skills/pocketlens/scripts/pocketlens.py --task "De novo" --available "Prepared protein pocket,Ligand atom count" --json
+python3 skills/pocketlens/scripts/pocketlens.py --check-text related-work.md --task "De novo"
+```
+
+The [catalog](skills/pocketlens/references/atlas.json) combines 19 configurations from [PocketLens](https://github.com/qianrong0709/PocketLens) with four code-reviewed configurations of MolCRAFT, TargetDiff and DiffSBDD. The source atlas was curated through 2026-10-04. The additions were checked on 2026-12-20. Missing evidence stays unknown. Use your local manuscript path for `related-work.md`. Name matches need manual citation review.
+
+Use `--list` to see the accepted inputs. The [worked comparison](examples/compare.md) shows why pocket localization, ligand size and protein flexibility matter. A valid performance comparison still requires a matched split, sampling budget, scoring protocol and failure policy. The skill does not run the models or claim to reproduce their scores.
+
+## Roadmap
+
+| Status | Project | Scope |
+| --- | --- | --- |
+| Available | AIDD-PaperTracker | Literature discovery, DOI relations and snapshot changes |
+| Available | PocketLens | Configuration-level comparison and baseline selection |
+| Planned | AIDD-Eval | Audit coverage, failures and aggregation across evaluation outputs |
+| Planned | AIDD-DataCheck | Check dataset identity and train/test overlap across ligands and pockets |
+
+## Verify and contribute
+
+```sh
+python3 -B -m unittest discover -s skills/pocketlens/tests -v
+python3 -B -m unittest discover -s skills/aidd-papertracker/tests -v
+```
+
+For a correction, include a public paper, section or pinned code link and identify the configuration or record affected. For a screening bug, use a minimal synthetic example. Keep private data, credentials and unpublished work out of issues.
+
+## Research context
+
+PocketLens accompanies Rong Qian et al., [*Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability*](https://doi.org/10.1039/D6DD00558F), **Digital Discovery**. Cite the original method papers for method-specific claims.

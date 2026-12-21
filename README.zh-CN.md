@@ -1,0 +1,88 @@
+# AIDD-Skills
+
+**手里的口袋数据能用哪些基线？之前读过的预印本，后来发表在哪了？**
+
+[English](README.md) · [四种方法的对比示例](examples/compare.md) · [追踪一篇预印本](examples/paper.md) · [开发计划](#开发计划)
+
+两个工具都可以独立运行。需要 Python 3.10 或更高版本，无需安装第三方 Python 包，也无需付费 API 或 Notion 账号。
+
+| 工具 | 适合解决的问题 | 当前范围 |
+| --- | --- | --- |
+| [PocketLens](skills/pocketlens/SKILL.md) | 按推理时真正用到的信息选择对照方法，核对口袋定位、配体大小和蛋白质是否可动 | 16 种方法，23 种配置，每种配置附来源 |
+| [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | 筛选新论文，核对预印本与期刊版本，追踪公开代码仓库的变化 | 22 本期刊、bioRxiv、ChemRxiv 和指定的公开 GitHub 仓库 |
+
+## 先跑两个离线示例
+
+克隆仓库后，以下两条 Python 命令可以断网运行。PocketLens 读取整理好的方法目录，PaperTracker 的演示使用虚构数据。
+
+```sh
+git clone https://github.com/qianrong0709/AIDD-Skills.git
+cd AIDD-Skills
+python3 skills/pocketlens/scripts/pocketlens.py MolCRAFT TargetDiff DiffSBDD Apo2Mol --markdown
+python3 skills/aidd-papertracker/scripts/papers.py demo
+```
+
+## 在智能体里使用
+
+可以把这句话发给 Codex，按需保留一个或两个目录。
+
+> 请使用 `$skill-installer`，从 `qianrong0709/AIDD-Skills` 的 `main` 分支安装 `skills/pocketlens` 和 `skills/aidd-papertracker`。
+
+安装后新开一个会话。其他兼容的智能体也可以按[英文说明](README.md#add-to-an-agent)分别安装。
+
+## PocketLens
+
+> `$pocketlens` 我手里有预先定位好的 apo 口袋和配体原子数。请比较 Apo2Mol、MolCRAFT、TargetDiff 和 DiffSBDD，逐项列出还需要什么信息，标清原文或代码依据。
+
+```sh
+pl=skills/pocketlens/scripts/pocketlens.py
+python3 "$pl" --list
+python3 "$pl" --task "De novo" --available "Prepared protein pocket,Ligand atom count" --markdown
+python3 "$pl" --check-text related-work.md --json
+```
+
+- `--list` 列出配置和可用的英文输入标签。`--available` 保留缺少输入的配置，方便排查缺口。同一方法的不同入口可能用到不同信息。
+- 只有明确标注为 apo 的配置才会通过 `--state Apo`。建议先查看所有配置，再筛选。未知状态可以用 `--state Unknown` 单独查看。
+- 把 `related-work.md` 换成本地稿件路径。工具会匹配中英文句子中的方法名，是否正确引用仍需看上下文。稿件留在本地。
+- [方法目录](skills/pocketlens/references/atlas.json)保留 [PocketLens](https://github.com/qianrong0709/PocketLens) 截至 2026 年 10 月 4 日整理的 19 种配置，另有 4 种配置于 2026 年 12 月 20 日对照公开代码核查。工具不运行生成模型。比较已有分数前，还应核对测试集、采样预算、打分方式和失败样本的统计口径。
+
+## AIDD-PaperTracker
+
+> `$aidd-papertracker` 帮我找过去 7 天和口袋条件分子生成有关的论文。把有关联的预印本和期刊版放在一起，给出原始链接、入选理由，并标出未能核实的信息。
+
+以下命令需要访问公开数据源。最后一条从已保存的本地快照导出 CSV。
+
+```sh
+pt=skills/aidd-papertracker/scripts
+python3 "$pt/tracker.py" 10.1039/D6DD00558F
+python3 "$pt/papers.py" watch --doi 10.1101/2023.08.02.551720 --follow
+out=$(mktemp -d)
+python3 "$pt/papers.py" discover --days 7 --topic "molecular generation" --save "$out/reading.json"
+python3 "$pt/papers.py" import "$out/reading.json" --format csv > "$out/reading.csv"
+```
+
+- **发现文献**　默认按北京时间检索，使用[期刊与 48 个关键词](skills/aidd-papertracker/references/scope.json)。多次指定 `--topic` 会替换默认关键词，命中任一项即可。建议用英文关键词。可用 `--focused` 缩小范围，但有漏检风险。
+- **查证版本**　题名相同也要核对作者、来源和 DOI。未查到关联时，仍需查看原文页面。一个研究可能对应多个 DOI，见[实际示例](examples/paper.md)。
+- **跟踪变化**　原有的 [DOI 观察清单](skills/aidd-papertracker/references/watchlist.md)继续使用 `watchlist.py`。多来源查询使用 `papers.py watch`，首次用 `--save` 保存快照，下次用 `--previous` 读取旧快照并指定新的保存路径。两类文件需要分开。
+- **核对覆盖范围**　公开查询按需访问 Crossref、bioRxiv 和 GitHub。多来源查询不完整时会保留部分结果，附带警告，返回码为 2。请先看[来源与限制](skills/aidd-papertracker/references/sources.md)，再解释空结果。
+- 所有查询均按次执行。不会自动创建定时任务、发送消息或写入 Notion。原有的 [Notion 文献简报](https://github.com/qianrong0709/notion-arxiv-digest)可独立运行。
+
+## 开发计划
+
+| 项目 | 状态 | 工作范围 |
+| --- | --- | --- |
+| PocketLens | 可用 | 按推理配置对比方法、输入条件和证据 |
+| AIDD-PaperTracker | 可用 | 文献筛选、版本核验、论文与代码变化追踪 |
+| AIDD-Eval | 待开发 | 核对评估中的失败样本、分母与汇总方式 |
+| AIDD-DataCheck | 待开发 | 检查数据集标识、训练集与测试集的配体及口袋重叠 |
+
+## 测试与贡献
+
+```sh
+python3 -B -m unittest discover -s skills/pocketlens/tests -v
+python3 -B -m unittest discover -s skills/aidd-papertracker/tests -v
+```
+
+反馈方法记录时，请注明具体配置、论文位置或固定版本的代码链接。反馈追踪问题时，请提供公开 DOI 或虚构的最小示例。请勿上传未发表稿件、密钥或私人观察清单。
+
+PocketLens 对应综述 [*Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability*](https://doi.org/10.1039/D6DD00558F)，发表于 **Digital Discovery**。引用具体方法时，请同时核对其原始论文。

@@ -7,18 +7,18 @@ import sys
 import unicodedata
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, unquote, urlencode
-from urllib.request import Request, urlopen
+from urllib.parse import quote, urlencode
 
-BASE = "https://api.crossref.org/works"
+from aidd_sources import CROSSREF as BASE, doi as parse_doi, get as load_live, date_field, clean
+
 RELATIONS = {"is-preprint-of", "has-preprint", "is-version-of", "has-version", "is-variant-form-of"}
-DOI = re.compile(r"10\.\d{4,9}/[^\s]+", re.IGNORECASE)
 
 
 def normalize_doi(raw):
-    raw = re.sub(r"^(?:doi:\s*|https?://(?:dx\.)?doi\.org/)", "", raw.strip(), flags=re.I)
-    raw = unquote(raw).casefold()
-    return raw if DOI.fullmatch(raw) else None
+    try:
+        return parse_doi(raw)
+    except ValueError:
+        return None
 
 
 def title_key(title):
@@ -29,7 +29,13 @@ def label(record, match):
     doi = normalize_doi(str(record.get("DOI", "")))
     names = record.get("title")
     title = names[0] if isinstance(names, list) and names and isinstance(names[0], str) else None
+    journal = record.get("container-title") or []
+    authors = [clean(a.get("name") or " ".join(filter(None, [a.get("given"), a.get("family")])))
+               for a in (record.get("author") or []) if isinstance(a, dict)]
+    stamp, stamp_type = date_field(record)
     return {"doi": doi, "title": title, "type": record.get("type"),
+            "authors": authors, "venue": journal[0] if isinstance(journal, list) and journal else None,
+            "date": stamp or None, "date_field": stamp_type,
             "doi_url": "https://doi.org/" + quote(doi, safe="/") if doi else None,
             "match": match}
 
@@ -44,10 +50,13 @@ def deposited_relations(record):
         if not isinstance(links, list):
             raise ValueError("Crossref relation list is malformed")
         for link in links:
-            if isinstance(link, dict) and link.get("id-type", "").lower() == "doi":
-                doi = normalize_doi(str(link.get("id", "")))
-                if doi:
-                    evidence.add((name, doi))
+            if not isinstance(link, dict):
+                raise ValueError("Malformed Crossref relation")
+            if str(link.get("id-type", "")).lower() != "doi":
+                continue
+            doi = parse_doi(link.get("id"))
+            if doi != normalize_doi(record.get("DOI")):
+                evidence.add((name, doi))
     return [{"relation": name, "doi": doi, "doi_url": "https://doi.org/" + quote(doi, safe="/"),
              "evidence": "deposited_relation"} for name, doi in sorted(evidence)]
 
@@ -56,7 +65,7 @@ def audit(raw, request_json, rows=5):
     doi = normalize_doi(raw)
     endpoint = BASE + ("/" + quote(doi, safe="/") if doi else
                        "?" + urlencode({"query.title": raw, "rows": rows}))
-    out = {"provider": "Crossref", "request": endpoint, "query": raw, "status": "unknown",
+    out = {"provider": "Crossref", "request": endpoint, "query": doi or raw, "status": "unknown",
            "records": [], "relations": [], "publication_link": "unknown"}
     try:
         payload = request_json(endpoint)
@@ -102,23 +111,20 @@ def audit(raw, request_json, rows=5):
     return out
 
 
-def load_live(url):
-    with urlopen(Request(url, headers={"User-Agent": "AIDD-PaperTracker/0.1", "Accept": "application/json"}),
-                 timeout=12) as response:
-        payload = response.read(4 * 1024 * 1024 + 1)
-        if len(payload) > 4 * 1024 * 1024:
-            raise ValueError("Crossref response exceeded 4 MiB")
-        return json.loads(payload)
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if len(sys.argv) > 1 and sys.argv[1] in {"discover", "watch", "demo", "diff", "import"}:
+        from papers import main as multi_source
+        return multi_source()
+    parser = argparse.ArgumentParser(description=__doc__,
+        epilog="For discovery, snapshots, local diffs and repository updates, use papers.py --help.")
     parser.add_argument("query", help="a public paper title, DOI, or DOI URL")
     parser.add_argument("--fixture", type=Path, help="read a frozen Crossref response without network access")
     parser.add_argument("--rows", type=int, choices=range(1, 11), default=5, metavar="1..10")
     args = parser.parse_args()
     if not args.query.strip() or len(args.query) > 800:
         parser.error("Provide a non-empty query of at most 800 characters.")
+    if re.match(r"^(?:https?://|doi:\s*|10\.\d{4,9}/)", args.query.strip(), re.I) and not normalize_doi(args.query):
+        parser.error("Malformed DOI or unsupported URL. Use a public DOI, doi.org URL, or title.")
     get = load_live if args.fixture is None else lambda _: json.loads(args.fixture.read_text(encoding="utf-8"))
     out = audit(args.query.strip(), get, args.rows)
     out["mode"] = "offline_fixture" if args.fixture else "live"

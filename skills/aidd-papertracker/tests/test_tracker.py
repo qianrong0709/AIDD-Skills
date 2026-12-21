@@ -48,6 +48,34 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(audit(DOI, unavailable)["status"], "provider_unavailable")
         self.assertEqual(audit(DOI, unavailable)["publication_link"], "unknown")
 
+    def test_doi_link_with_tracking_parameters(self):
+        url = "https://doi.org/10.5555%2FAIDD-demo-Preprint?utm_source=news#link"
+        result = audit(url, lambda _: {"status": "ok", "message": {"DOI": DOI}})
+        self.assertEqual(result["status"], "exact_doi")
+        self.assertNotIn("utm_source", json.dumps(result))
+
+    def test_self_link_cannot_establish_publication(self):
+        self_link = {"is-preprint-of": [{"id-type": "doi", "id": DOI}]}
+        result = audit(DOI, lambda _: {"status": "ok", "message": {"DOI": DOI, "relation": self_link}})
+        self.assertEqual(result["publication_link"], "no_supported_link_in_this_record")
+        self.assertEqual(result["relations"], [])
+
+    def test_title_identity_evidence(self):
+        paper = {"title": ["Protein study"], "DOI": DOI, "author": [{"family": "Jones"}],
+                 "container-title": ["Test journal"], "published": {"date-parts": [[2026, 1]]}}
+        result = audit("Protein study", lambda _: {"status": "ok", "message": {"items": [paper]}})
+        candidate = result["records"][0]
+        self.assertEqual(candidate["match"], "exact_title_text_only")
+        self.assertEqual(candidate["authors"], ["Jones"])
+        self.assertEqual(candidate["venue"], "Test journal")
+        self.assertEqual(candidate["date"], "2026-01")
+
+    def test_malformed_deposited_doi_is_unverified(self):
+        links = {"has-preprint": [{"id-type": "doi", "id": "missing-doi"}]}
+        result = audit(DOI, lambda _: {"status": "ok", "message": {"DOI": DOI, "relation": links}})
+        self.assertEqual(result["publication_link"], "unknown")
+        self.assertEqual(result["status"], "invalid_provider_response")
+
 
 if __name__ == "__main__":
     unittest.main()
