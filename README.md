@@ -9,7 +9,7 @@ Two independent agent skills for AI-driven drug discovery. Run the Python tools 
 | Skill | Question it helps answer | Coverage |
 | --- | --- | --- |
 | [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | Did this preprint appear in a journal? Has its code changed since my last check? | 22 journals, bioRxiv, ChemRxiv, public GitHub metadata |
-| [PocketLens](skills/pocketlens/SKILL.md) | Which baselines can use my pocket inputs? What information did the authors supply? | 16 methods, 23 configurations, field-level references |
+| [PocketLens](skills/pocketlens/SKILL.md) | Which baselines can use my pocket inputs? What information did the authors supply? | 59 methods, 74 configurations, field-level references |
 
 ## Try both offline
 
@@ -61,12 +61,21 @@ python3 "$pt/papers.py" import "$out/reading.json" --format csv > "$out/reading.
 > `$pocketlens` I have a localized apo pocket and a ligand atom count. Which baselines need extra information? Distinguish pocket selection from ligand initialization.
 
 ```sh
-python3 skills/pocketlens/scripts/pocketlens.py --list
+python3 skills/pocketlens/scripts/pocketlens.py --summary
+python3 skills/pocketlens/scripts/pocketlens.py --family adaptability --list
+python3 skills/pocketlens/scripts/pocketlens.py --table 4 --markdown
+python3 skills/pocketlens/scripts/pocketlens.py FLOWR OMTRA --input-scope entrypoint --markdown
 python3 skills/pocketlens/scripts/pocketlens.py --task "De novo" --available "Prepared protein pocket,Ligand atom count" --json
 python3 skills/pocketlens/scripts/pocketlens.py --check-text related-work.md --task "De novo"
 ```
 
-The [catalog](skills/pocketlens/references/atlas.json) combines 19 configurations from [PocketLens](https://github.com/qianrong0709/PocketLens) with four code-reviewed configurations of MolCRAFT, TargetDiff and DiffSBDD. The source atlas was curated through 2026-10-04. The additions were checked on 2026-12-20. Missing evidence stays unknown. Use your local manuscript path for `related-work.md`. Name matches need manual citation review.
+[Browse the 59 methods](skills/pocketlens/references/method-index.md) · [Open Methods Explorer](https://qianrong0709.github.io/PocketLens/#/methods) · [Offline JSON](skills/pocketlens/references/atlas.json)
+
+The 2026-12-21 catalog maps 29 core methods and two related approaches to Table 1 of the review. Table 4 adds study context for eight methods. PGMG, ECloudGen and PocketGPT are listed separately because a molecular string still needs a bound pose.
+
+Each input list is tied to a configuration. Of the 74 configurations, 29 link to specific instructions or source code, 19 preserve the original Atlas records and 26 describe paper-level conditions. A complete match to the last group returns `partial`. Check the upstream pocket definition and runtime dependencies. No model execution is implied.
+
+Use a local manuscript path for `related-work.md`. Name matches need manual citation review.
 
 Use `--list` to see the accepted inputs. The [worked comparison](examples/compare.md) shows why pocket localization, ligand size and protein flexibility matter. A valid performance comparison still requires a matched split, sampling budget, scoring protocol and failure policy. The skill does not run the models or claim to reproduce their scores.
 

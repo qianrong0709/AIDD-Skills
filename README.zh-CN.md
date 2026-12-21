@@ -8,7 +8,7 @@
 
 | 工具 | 适合解决的问题 | 当前范围 |
 | --- | --- | --- |
-| [PocketLens](skills/pocketlens/SKILL.md) | 按推理时真正用到的信息选择对照方法，核对口袋定位、配体大小和蛋白质是否可动 | 16 种方法，23 种配置，每种配置附来源 |
+| [PocketLens](skills/pocketlens/SKILL.md) | 按推理时真正用到的信息选择对照方法，核对口袋定位、配体大小和蛋白质是否可动 | 59 种方法，74 个配置，每种配置附来源 |
 | [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | 筛选新论文，核对预印本与期刊版本，追踪公开代码仓库的变化 | 22 本期刊、bioRxiv、ChemRxiv 和指定的公开 GitHub 仓库 |
 
 ## 先跑两个离线示例
@@ -36,7 +36,10 @@ python3 skills/aidd-papertracker/scripts/papers.py demo
 
 ```sh
 pl=skills/pocketlens/scripts/pocketlens.py
-python3 "$pl" --list
+python3 "$pl" --summary
+python3 "$pl" --family adaptability --list
+python3 "$pl" --table 4 --markdown
+python3 "$pl" FLOWR OMTRA --input-scope entrypoint --markdown
 python3 "$pl" --task "De novo" --available "Prepared protein pocket,Ligand atom count" --markdown
 python3 "$pl" --check-text related-work.md --json
 ```
@@ -44,7 +47,10 @@ python3 "$pl" --check-text related-work.md --json
 - `--list` 列出配置和可用的英文输入标签。`--available` 保留缺少输入的配置，方便排查缺口。同一方法的不同入口可能用到不同信息。
 - 只有明确标注为 apo 的配置才会通过 `--state Apo`。建议先查看所有配置，再筛选。未知状态可以用 `--state Unknown` 单独查看。
 - 把 `related-work.md` 换成本地稿件路径。工具会匹配中英文句子中的方法名，是否正确引用仍需看上下文。稿件留在本地。
-- [方法目录](skills/pocketlens/references/atlas.json)保留 [PocketLens](https://github.com/qianrong0709/PocketLens) 截至 2026 年 10 月 4 日整理的 19 种配置，另有 4 种配置于 2026 年 12 月 20 日对照公开代码核查。工具不运行生成模型。比较已有分数前，还应核对测试集、采样预算、打分方式和失败样本的统计口径。
+- 2026 年 12 月 21 日的目录覆盖综述表 1 的 29 种三维生成方法和 2 种相关方法，另附表 4 的 8 个研究内比较案例。PGMG、ECloudGen 和正文提到的 PocketGPT 单列，均不计入 59 种方法。
+- 74 个配置中，29 个有具体入口的脚本或使用说明，19 个来自原网站，26 个只核查了论文层面的输入条件。最后一类即使匹配了全部已列条件，也会返回 `partial`。仍需核对上游裁剪、预处理和运行依赖。工具不执行生成模型。
+
+[按四类浏览方法索引](skills/pocketlens/references/method-index.md) · [在线筛选和对比](https://qianrong0709.github.io/PocketLens/#/methods) · [离线数据](skills/pocketlens/references/atlas.json)
 
 ## AIDD-PaperTracker
 

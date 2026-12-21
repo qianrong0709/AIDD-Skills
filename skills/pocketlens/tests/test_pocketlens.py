@@ -101,3 +101,77 @@ class PocketLensTests(unittest.TestCase):
         md = subprocess.check_output([sys.executable, SCRIPT, "DiffSBDD", "--markdown"], text=True)
         self.assertIn("diffsbdd-residues", md)
         self.assertIn("[Inputs](https://github.com/", md)
+
+
+class ReviewCatalogTests(unittest.TestCase):
+    def test_method_paper_and_configuration_identity(self):
+        out = result()
+        methods = {m["id"]: m for m in out["methods"]}
+        self.assertGreater(len(methods), 50)
+        self.assertEqual(len(methods), len({m["paper"] for m in out["methods"]}))
+        self.assertEqual(set(methods), {r["method_id"] for r in out["records"]})
+        self.assertEqual(len(methods), sum(out["summary"]["families"].values()))
+        self.assertEqual(len(out["records"]), sum(out["summary"]["input_scopes"].values()))
+        for row in out["records"]:
+            method = methods[row["method_id"]]
+            for key in ("name", "paper", "family", "code"):
+                self.assertEqual(method[key], row[key])
+            self.assertEqual(len(row["evidence"]), 10)
+            for field, ref in row["evidence"].items():
+                self.assertEqual(row[field] is None, ref["status"] == "unknown")
+                self.assertTrue(ref["source"].startswith("https://") and ref["locator"])
+            for ref in row["assertions"]:
+                self.assertTrue(ref["source"].startswith("https://") and ref["locator"])
+            if row["input_scope"] == "entrypoint":
+                self.assertIn(row["evidence"]["inputs"]["status"], ("documented", "code_reviewed"))
+
+    def test_table1_and_boundary_cases(self):
+        out = result("--table", "1")
+        self.assertEqual(29, len(out["methods"]))
+        self.assertEqual({"pgmg", "ecloudgen"}, {m["id"] for m in out["related"]})
+        refs = {m["review"]["reference"] for m in out["methods"] + out["related"]}
+        self.assertEqual(refs, {25, 43, 30, 31, 32, 33, 34, 39, 35, 36, 58, 59, 37, 22, 64,
+                                41, 44, 45, 38, 77, 78, 79, 80, 51, 81, 82, 83, 84, 53, 52, 85})
+        self.assertEqual([], result("PocketGPT")["records"])
+        self.assertEqual("PocketGPT", result("PocketGPT")["related"][0]["name"])
+
+    def test_study_context_is_method_level(self):
+        out = result("--table", "4")
+        self.assertEqual(8, len(out["methods"]))
+        for method in out["methods"]:
+            study = method["study_evidence"]
+            self.assertTrue(study["setting"] and study["interpretation"])
+            self.assertEqual(study["source"], out["review"])
+        self.assertTrue(all(not row["evaluation"] for row in out["records"]))
+
+    def test_different_pocket_definitions(self):
+        rows = result("FLOWR", "--available", "Prepared protein pocket")["records"]
+        self.assertEqual(2, len(rows))
+        by_id = {r["id"]: r for r in rows}
+        self.assertIn("Reference ligand", by_id["flowr-pdb"]["inventory"]["missing"])
+        self.assertEqual([], by_id["flowr-pocket"]["inventory"]["missing"])
+        self.assertEqual(3, len(result("OMTRA")["records"]))
+
+    def test_unknowns_and_partial_requirements(self):
+        out = result("ED2Mol", "--available", "Prepared protein pocket")
+        self.assertEqual("partial", out["records"][0]["inventory"]["status"])
+        self.assertEqual([], result("DynamicFlow", "--state", "Apo")["records"])
+        self.assertEqual({"apo2mol", "dynamicflow", "yueldesign", "flexsbdd"},
+                         {m["id"] for m in result("--family", "adaptability")["methods"]})
+        self.assertEqual({"ligan", "voxbind"},
+                         {m["id"] for m in result("--representation", "voxel")["methods"]})
+
+    def test_alias_and_search_priority(self):
+        self.assertEqual("topmt", result("TopMT")["methods"][0]["id"])
+        self.assertEqual(["bind"], [m["id"] for m in result("--search", "BInD")["methods"]])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "paper.md"
+            path.write_text("We decode a flag and bind a pocket. 对比TopMT和DeCoDe。", encoding="utf-8")
+            rows = result("BInD", "FLAG", "TopMT", "DeCoDe", "--check-text", path)["records"]
+            self.assertEqual({"topmt", "decode"}, {r["method_id"] for r in rows if r["method_name_mentioned"]})
+
+    def test_summary_respects_scope(self):
+        out = result("--input-scope", "entrypoint", "--summary")
+        self.assertEqual(29, out["summary"]["configurations"])
+        self.assertEqual(0, out["summary"]["input_scopes"]["paper"])
+        self.assertNotIn("records", out)
