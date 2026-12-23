@@ -11,6 +11,14 @@ Two independent agent skills for AI-driven drug discovery. Run the Python tools 
 | [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | Did this preprint appear in a journal? Has its code changed since my last check? | 22 journals, bioRxiv, ChemRxiv, public GitHub metadata |
 | [PocketLens](skills/pocketlens/SKILL.md) | Which baselines can use my pocket inputs? What information did the authors supply? | 59 methods, 74 configurations, field-level references |
 
+## Which methods fit my inputs?
+
+![PocketLens checks six configurations for a prepared pocket and atom count. The Apo2Mol prepared route and TargetDiff match the listed inputs.](assets/demos/pocketlens.gif)
+
+[Read the six configurations](examples/compare.md) · [Watch the paper tracker](#aidd-papertracker)
+
+Run `python3 examples/demo.py compare` offline from the repository root. Two configurations match the listed inputs. Before comparing results, check how the pocket was located and how the atom count was chosen.
+
 ## Try both offline
 
 Use Python 3.10 or newer. No pip installation is needed. Run from the repository root.
@@ -38,6 +46,16 @@ npx skills add qianrong0709/AIDD-Skills --skill aidd-papertracker
 ```
 
 ## AIDD-PaperTracker
+
+![AIDD-PaperTracker follows a bioRxiv preprint to two linked eLife DOI records, one of them version-specific.](assets/demos/papertracker.gif)
+
+[One preprint, three linked DOI records](examples/paper.md). One of the two eLife DOIs identifies a specific version. Keep the group together in your reading list.
+
+```sh
+python3 examples/demo.py trace 10.1101/2023.08.02.551720
+```
+
+Both GIFs replay terminal output recorded on 2026-12-23 with timing adjusted for readability. The [demo script](examples/demo.py) runs the existing commands and displays selected JSON fields. DOI lookup needs internet access and the metadata can change.
 
 > `$aidd-papertracker` Find studies on pocket-conditioned generation from the last week. Separate preprints from journal articles, link the evidence, and flag any missing sources.
 
@@ -71,11 +89,11 @@ python3 skills/pocketlens/scripts/pocketlens.py --check-text related-work.md --t
 
 [Browse the 59 methods](skills/pocketlens/references/method-index.md) · [Open Methods Explorer](https://qianrong0709.github.io/PocketLens/#/methods) · [Offline JSON](skills/pocketlens/references/atlas.json)
 
-The 2026-12-21 catalog maps 29 core methods and two related approaches to Table 1 of the review. Table 4 adds study context for eight methods. PGMG, ECloudGen and PocketGPT are listed separately because a molecular string still needs a bound pose.
+The 2026-12-23 catalog maps 29 core methods and two related approaches to Table 1 of the review. Table 4 adds study context for eight methods. PGMG, ECloudGen and PocketGPT are listed separately because a molecular string still needs a bound pose.
 
-Of 74 configurations, 48 have input requirements tied to specific entry points or instructions, 19 retain the original Atlas evidence and seven have paper-level conditions only. Even a full input match on a paper-level record returns `partial`.
+We inspected the inference code for 66 configurations. The other eight have paper-level input conditions. Even a full input match on those records returns `partial`.
 
-[Reproducibility notes](skills/pocketlens/references/reproducibility.md) cover the 26 configurations that previously had only paper-level inputs. [Explore those 26](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed) or run `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary`. Each entry links to evidence for inference, weights, split and evaluation. A checkpoint listing does not establish that the model runs. The other 48 configurations are outside this review.
+[Reproducibility notes](skills/pocketlens/references/reproducibility.md) cover all 74 configurations. For [36 configurations](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected), we found code for inference, split selection and evaluation plus a listed weight file or archive. We did not load checkpoints or run the models. Run `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` for the breakdown.
 
 Use a local manuscript path for `related-work.md`. Name matches need manual citation review.
 

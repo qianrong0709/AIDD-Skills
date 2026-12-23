@@ -11,6 +11,14 @@
 | [PocketLens](skills/pocketlens/SKILL.md) | 按推理时真正用到的信息选择对照方法，核对口袋定位、配体大小和蛋白质是否可动 | 59 种方法，74 个配置，每种配置附来源 |
 | [AIDD-PaperTracker](skills/aidd-papertracker/SKILL.md) | 筛选新论文，核对预印本与期刊版本，追踪公开代码仓库的变化 | 22 本期刊、bioRxiv、ChemRxiv 和指定的公开 GitHub 仓库 |
 
+## 手里有口袋文件和配体原子数，能用哪些方法？
+
+![PocketLens 逐一检查六个配置，Apo2Mol 的预处理入口与 TargetDiff 满足已列出的输入要求](assets/demos/pocketlens.gif)
+
+[六个配置的输入与证据](examples/compare.md) · [查看文献追踪演示](#aidd-papertracker)
+
+在仓库根目录运行 `python3 examples/demo.py compare` 即可离线重跑。六个配置中有两个满足已列出的输入要求。比较结果前，还要核对口袋位置和配体原子数是怎么确定的。
+
 ## 先跑两个离线示例
 
 克隆仓库后，以下两条 Python 命令可以断网运行。PocketLens 读取整理好的方法目录，PaperTracker 的演示使用虚构数据。
@@ -47,13 +55,23 @@ python3 "$pl" --check-text related-work.md --json
 - `--list` 列出配置和可用的英文输入标签。`--available` 保留缺少输入的配置，方便排查缺口。同一方法的不同入口可能用到不同信息。
 - 只有明确标注为 apo 的配置才会通过 `--state Apo`。建议先查看所有配置，再筛选。未知状态可以用 `--state Unknown` 单独查看。
 - 把 `related-work.md` 换成本地稿件路径。工具会匹配中英文句子中的方法名，是否正确引用仍需看上下文。稿件留在本地。
-- 2026 年 12 月 21 日的目录覆盖综述表 1 的 29 种三维生成方法和 2 种相关方法，另附表 4 的 8 个研究内比较案例。PGMG、ECloudGen 和正文提到的 PocketGPT 单列，均不计入 59 种方法。
-- 74 个配置中，48 个已核对具体入口的脚本或使用说明，19 个保留原网站的输入记录，7 个仍只能确认论文中的输入条件。最后一类即使匹配全部已列条件，也会返回 `partial`。
-- [复现核查记录](skills/pocketlens/references/reproducibility.md)覆盖原先仅有论文输入条件的 [26 个配置](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed)。运行 `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` 可汇总代码入口、模型权重、数据划分和评估协议的证据。权重文件可见不代表已加载或可复现。其余 48 个配置未纳入本轮核查。
+- 2026 年 12 月 23 日的目录覆盖综述表 1 的 29 种三维生成方法和 2 种相关方法，另附表 4 的 8 个研究内比较案例。PGMG、ECloudGen 和正文提到的 PocketGPT 单列，均不计入 59 种方法。
+- 74 个配置中，66 个已核对具体的推理代码，8 个目前仅能确认论文中的输入条件。后者即使满足已列出的全部输入，也会返回 `partial`。
+- [逐项核查记录](skills/pocketlens/references/reproducibility.md)覆盖全部 74 个配置。其中 [36 个配置](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected)查到了推理入口、划分选择和评估代码，也找到了权重文件或压缩包。我们没有加载权重或运行模型。用 `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` 查看各项统计。
 
 [按四类浏览方法索引](skills/pocketlens/references/method-index.md) · [在线筛选和对比](https://qianrong0709.github.io/PocketLens/#/methods) · [离线数据](skills/pocketlens/references/atlas.json)
 
 ## AIDD-PaperTracker
+
+![AIDD-PaperTracker 追踪一篇 bioRxiv 预印本，将两条 eLife DOI 与原记录关联到同一组](assets/demos/papertracker.gif)
+
+[这篇预印本](examples/paper.md)关联了两条 eLife DOI，其中一条指向特定版本。三条记录归入同一组，阅读清单中可以只记一项。
+
+```sh
+python3 examples/demo.py trace 10.1101/2023.08.02.551720
+```
+
+两段 GIF 来自 2026 年 12 月 23 日的实际终端输出。[演示脚本](examples/demo.py)调用原有命令并精简显示 JSON 结果。回放调整了速度。文献追踪需要联网，返回的元数据可能变化。
 
 > `$aidd-papertracker` 帮我找过去 7 天和口袋条件分子生成有关的论文。把有关联的预印本和期刊版放在一起，给出原始链接、入选理由，并标出未能核实的信息。
 

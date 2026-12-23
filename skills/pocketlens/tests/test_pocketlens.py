@@ -90,7 +90,7 @@ class PocketLensTests(unittest.TestCase):
         self.assertIn("Reference ligand", gaps["molcraft-pdb"])
         self.assertIn("Pocket residue IDs", gaps["diffsbdd-residues"])
         self.assertIn("Reference ligand", gaps["diffsbdd-ref"])
-        self.assertTrue(any("Scoring protocol" in msg for msg in out["checks"]))
+        self.assertTrue(any("scoring protocol" in msg.lower() for msg in out["checks"]))
 
     def test_task_and_filter_diagnostics(self):
         self.assertIn("Separate tasks", result("PMDM")["checks"][0])
@@ -154,8 +154,11 @@ class ReviewCatalogTests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         by_id = {r["id"]: r for r in rows}
         self.assertIn("Reference ligand", by_id["flowr-pdb"]["inventory"]["missing"])
-        self.assertEqual([], by_id["flowr-pocket"]["inventory"]["missing"])
+        self.assertEqual(["Ligand heavy atom count"], by_id["flowr-pocket"]["inventory"]["missing"])
         self.assertEqual(3, len(result("OMTRA")["records"]))
+        out = result("FLOWR", "--protocol", "code_reviewed")
+        self.assertTrue(all(r["evaluation"] is None for r in out["records"]))
+        self.assertTrue(any("Docking or affinity scoring protocol" in msg for msg in out["checks"]))
 
     def test_unknowns_and_partial_requirements(self):
         out = result("DeCoDe", "--available", "Prepared protein pocket")
@@ -177,15 +180,15 @@ class ReviewCatalogTests(unittest.TestCase):
 
     def test_summary_respects_scope(self):
         out = result("--input-scope", "entrypoint", "--summary")
-        self.assertEqual(48, out["summary"]["configurations"])
+        self.assertEqual(66, out["summary"]["configurations"])
         self.assertEqual(0, out["summary"]["input_scopes"]["paper"])
         self.assertNotIn("records", out)
 
     def test_four_part_evidence_is_scoped_and_linked(self):
         out = result("--audit")
-        self.assertEqual(26, out["summary"]["audited"])
-        self.assertEqual({"paper": 7, "entrypoint": 19, "atlas": 0}, out["summary"]["input_scopes"])
-        self.assertEqual(26, len({r["method_id"] for r in out["records"]}))
+        self.assertEqual(74, out["summary"]["audited"])
+        self.assertEqual({"paper": 8, "entrypoint": 66, "atlas": 0}, out["summary"]["input_scopes"])
+        self.assertEqual(59, len({r["method_id"] for r in out["records"]}))
         self.assertEqual({"entry", "weights", "split", "protocol"}, set(out["audit_fields"]))
         for row in out["records"]:
             audit = row["audit"]
@@ -196,7 +199,7 @@ class ReviewCatalogTests(unittest.TestCase):
                 for src in note["sources"]:
                     self.assertTrue(src["locator"] and src["source"].startswith("https://"))
             self.assertEqual(audit["entry"]["status"] == "code_reviewed", row["input_scope"] == "entrypoint")
-        self.assertEqual(15, result("--weights", "file_listed", "--summary")["summary"]["audited"])
+        self.assertEqual(56, result("--weights", "file_listed", "--summary")["summary"]["audited"])
         self.assertFalse(result("MolCRAFT", "--weights", "unverified")["records"])
 
     def test_route_specific_exceptions(self):
@@ -213,15 +216,40 @@ class ReviewCatalogTests(unittest.TestCase):
     def test_combined_audit_filters(self):
         out = result("--entry", "code_reviewed", "--weights", "file_listed",
                      "--split", "code_reviewed", "--protocol", "code_reviewed", "--list")
-        self.assertEqual({"irdiff", "kgdiff", "ipdiff", "decompopt", "conditar"},
-                         {r["method_id"] for r in out["records"]})
+        self.assertEqual(36, len(out["records"]))
+        ids = {r["id"] for r in out["records"]}
+        self.assertTrue({"molcraft-pdb", "irdiff-retrieval", "autofragdiff-pocket"} <= ids)
+        self.assertTrue({"autofragdiff-scaffold", "targetdiff-pocket"}.isdisjoint(ids))
         self.assertEqual(["difffbdd"], [r["method_id"] for r in result("--split", "unverified")["records"]])
-        self.assertEqual(17, result("--protocol", "reported", "--summary")["summary"]["audited"])
+        self.assertEqual(25, result("--protocol", "reported", "--summary")["summary"]["audited"])
 
     def test_audit_markdown_links_and_missing_items(self):
         output = subprocess.check_output([sys.executable, SCRIPT, "IRDiff", "--audit", "--markdown"], text=True)
         self.assertIn("test_prompt_ligand_indices_top3.pt", output)
         self.assertIn("eval_split.py#L", output)
         self.assertIn("pretrained-IRDiff.pt", output)
+        self.assertIn("sample_for_pocket.py#L", subprocess.check_output(
+            [sys.executable, SCRIPT, "MolCRAFT", "--audit", "--markdown"], text=True))
         self.assertIn("No matching configurations", subprocess.check_output(
-            [sys.executable, SCRIPT, "MolCRAFT", "--audit"], text=True))
+            [sys.executable, SCRIPT, "MolCRAFT", "--weights", "unverified"], text=True))
+
+    def test_release_evidence_is_configuration_specific(self):
+        rows = {r["id"]: r for r in result("--audit")["records"]}
+        self.assertEqual(48, sum(r["audit"]["checked"] == "2026-12-23" for r in rows.values()))
+        self.assertEqual(26, sum(r["audit"]["checked"] == "2026-12-21" for r in rows.values()))
+        for key, file in (("dihedral", "dihedral_208.pt"), ("geomgnn", "cartesian_val_158.pt"),
+                          ("geomopt", "freq0_val_90.pt")):
+            row = rows["fraggen-" + key]
+            self.assertIn(file, row["audit"]["weights"]["detail"])
+            self.assertEqual("Reference ligand" in row["inputs"], key == "geomopt")
+        for key in ("pidiff-denovo", "sculptdrug-denovo"):
+            self.assertTrue(rows[key]["code"])
+            self.assertEqual("unverified", rows[key]["audit"]["weights"]["status"])
+        self.assertEqual("documented", rows["targetdiff-pocket"]["audit"]["weights"]["status"])
+
+    def test_runtime_requirements_and_evaluator_branches(self):
+        rows = {r["id"]: r for r in result("BInD", "Apo2Mol", "AutoFragDiff")["records"]}
+        self.assertIn("Reference ligand", rows["bind-pocket"]["inputs"])
+        self.assertIn("commented out", rows["apo2mol-prepared"]["audit"]["protocol"]["detail"])
+        self.assertIsNone(rows["autofragdiff-scaffold"]["evaluation"])
+        self.assertIn("QVina2", rows["autofragdiff-pocket"]["evaluation"])

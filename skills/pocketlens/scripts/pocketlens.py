@@ -26,7 +26,7 @@ def comparison_checks(rows):
     for field, label in (("task", "Design task"), ("inputs", "Listed inputs"),
                          ("state", "Input state"), ("adaptation", "Pocket treatment"),
                          ("size_rule", "Atom-count rule"), ("dataset", "Matched test split"),
-                         ("evaluation", "Scoring protocol")):
+                         ("evaluation", "Docking or affinity scoring protocol")):
         values = {tuple(sorted(v)) if isinstance(v, list) else v
                   for row in rows if (v := row.get(field))}
         missing = sum(not row.get(field) for row in rows)
