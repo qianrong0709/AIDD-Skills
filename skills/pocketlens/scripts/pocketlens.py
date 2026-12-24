@@ -79,11 +79,20 @@ def table(rows, atlas):
     print()
 
 
+def evidence_gaps(audit):
+    required = {"entry": "code_reviewed", "weights": "file_listed",
+                "split": "code_reviewed", "protocol": "code_reviewed"}
+    return [k for k, status in required.items() if audit[k]["status"] != status]
+
+
 def report_audits(rows, atlas, markdown=False):
     for row in rows:
         audit = row["audit"]
         name = f"{row['name']} · {row['variant']}"
         print(f"### {name}" if markdown else name)
+        print()
+        missing = [atlas["audit_fields"][k] for k in row["audit_gaps"]]
+        print("Evidence gaps · " + (", ".join(missing) or "None under the four criteria"))
         print()
         for key, label in atlas["audit_fields"].items():
             field = audit[key]
@@ -103,6 +112,8 @@ def report_audits(rows, atlas, markdown=False):
 def run(args=None, atlas_path=ATLAS):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("methods", nargs="*", help="exact method names or configuration IDs")
+    p.add_argument("--gap", choices=["any", "entry", "weights", "split", "protocol"],
+                   help="find audited configurations lacking inspected code or a matching weight listing")
     p.add_argument("--audit", action="store_true", help="show only configurations with four-part reproducibility notes")
     p.add_argument("--entry", choices=("code_reviewed", "on_request", "unverified"),
                    help="inference entry evidence within the audited configurations")
@@ -161,7 +172,7 @@ def run(args=None, atlas_path=ATLAS):
     exact_search = opt.search and any(folded(opt.search) in ids(row) for row in records)
 
     audit_filters = {k: getattr(opt, k) for k in atlas["audit_fields"] if getattr(opt, k)}
-    show_audit = opt.audit or bool(audit_filters)
+    show_audit = opt.audit or bool(audit_filters) or bool(opt.gap)
 
     def check(row):
         if wants and not (wants & ids(row)):
@@ -169,6 +180,10 @@ def run(args=None, atlas_path=ATLAS):
         audit = row.get("audit")
         if show_audit and not audit:
             return False
+        if opt.gap:
+            gaps = evidence_gaps(audit)
+            if not gaps or (opt.gap != "any" and opt.gap not in gaps):
+                return False
         if any(audit[k]["status"] != v for k, v in audit_filters.items()):
             return False
         method = methods[row["method_id"]]
@@ -195,6 +210,8 @@ def run(args=None, atlas_path=ATLAS):
 
     def present(row):
         out = {k: row.get(k) for k in ("id", "method_id", "name", "variant", "task", "state", "family", "input_scope")} if opt.list else dict(row)
+        if "audit" in row:
+            out["audit_gaps"] = evidence_gaps(row["audit"])
         if opt.list and "audit" in row:
             out["audit_status"] = {k: row["audit"][k]["status"] for k in atlas["audit_fields"]}
         if inventory is not None:
@@ -219,6 +236,9 @@ def run(args=None, atlas_path=ATLAS):
     }
     audits = [row["audit"] for row in selected if "audit" in row]
     summary["audited"] = len(audits)
+    gaps = [evidence_gaps(a) for a in audits]
+    summary["configurations_with_gaps"] = sum(bool(g) for g in gaps)
+    summary["audit_gaps"] = {k: sum(k in g for g in gaps) for k in atlas["audit_fields"]}
     summary["audit_status"] = {
         k: dict(Counter(a[k]["status"] for a in audits)) for k in atlas["audit_fields"]
     }
@@ -238,6 +258,8 @@ def run(args=None, atlas_path=ATLAS):
                 print(key, " | ".join(f"{k} = {v}" for k, v in summary[key].items()))
             if audits:
                 print(f"Audited configurations = {len(audits)}")
+                print("Configurations with gaps =", summary["configurations_with_gaps"])
+                print("Evidence gaps ·", " | ".join(f"{k} = {v}" for k, v in summary["audit_gaps"].items()))
                 for k, counts in summary["audit_status"].items():
                     print(k, " | ".join(f"{tag} = {n}" for tag, n in counts.items()))
             if unmatched:
@@ -263,6 +285,8 @@ def run(args=None, atlas_path=ATLAS):
             line = " | ".join(str(item.get(k) or "unknown") for k in ("id", "name", "task", "state", "input_scope"))
             if "audit_status" in item:
                 line += " | " + " · ".join(f"{k}={v}" for k, v in item["audit_status"].items())
+            if opt.list and item.get("audit_gaps"):
+                line += " | gaps=" + ",".join(item["audit_gaps"])
             print(line)
             if not opt.list:
                 print("  Setting:", item["variant"])

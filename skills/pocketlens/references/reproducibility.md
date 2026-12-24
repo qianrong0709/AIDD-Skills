@@ -1,6 +1,6 @@
 # PocketLens reproducibility notes
 
-[All 74 configurations](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed) · [Method index](method-index.md) · [Offline data](atlas.json) · Updated 2026-12-23
+[All 74 configurations](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed) · [Method index](method-index.md) · [Offline data](atlas.json) · Updated 2026-12-24
 
 Start with the configuration that matches your files. A method can have several entry points with different inputs. Follow the source links to check a specific script, release, dataset partition or scoring procedure.
 
@@ -8,19 +8,70 @@ Start with the configuration that matches your files. A method can have several 
 
 | Evidence | Entry | Weights | Split | Evaluation |
 |---|---:|---:|---:|---:|
-| Code inspected | 66 | — | 54 | 45 |
+| Code inspected | 66 | — | 60 | 57 |
 | File listed | — | 56 | — | — |
-| Paper reports | — | — | 11 | 25 |
+| Paper reports | — | — | 7 | 14 |
 | Author documentation | — | 2 | — | — |
-| Partial evidence | — | 2 | 8 | 4 |
+| Partial evidence | — | 2 | 6 | 3 |
 | Unverified | 7 | 14 | 1 | — |
 | By request | 1 | — | — | — |
 
-[36 configurations](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected) have inspectable code for inference, partitioning or split selection, and evaluation, plus a listed checkpoint or archive. Separate configurations can share the same files.
+[45 configurations](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected) have inspectable code for inference, partitioning or split selection, and evaluation, plus a listed checkpoint or archive. Separate configurations can share the same files.
 
 Code inspection describes the referenced implementation, which can differ from a paper or README. A file listing establishes that a file or archive was visible. We did not load checkpoints, reconstruct split membership, run external models or reproduce benchmark scores.
 
-The first 26 configurations were checked on 2026-12-21. The other 48 were checked on 2026-12-23. Each section gives its own inspection date.
+The 2026-12-24 review revisited 38 configurations. It resolved 18 of 75 missing items across six split selectors and twelve evaluation procedures. [View remaining gaps](https://qianrong0709.github.io/PocketLens/#/methods?gap=Any+gap). Each section gives its last inspection date.
+
+## Evidence gaps
+
+**38 个配置逐项复查 · 2026-12-24**
+
+上轮的 75 项缺口中，本次补到 6 项划分及 12 项评估的直接证据。9 个配置达到四项标准，另有 [29 个配置仍缺 57 项证据](https://qianrong0709.github.io/PocketLens/#/methods?gap=Any+gap)。点击配置名可查看原文、代码行和文件目录。
+
+入口、划分和评估要求能定位该配置的代码，权重要求看到匹配的文件或压缩包清单。划分可以是读取分区的代码。评估可以是有效率等具体指标，表中另列仍未核实的论文指标。四项都有依据也不代表已运行模型或复现论文数值。
+
+| 配置 | 上轮缺项 | 仍缺 | 已查到的依据和仍需确认的细节 |
+|---|---|---|---|
+| [funcbind-small](#funcbind-small) | 划分、评估 | — | 查到划分脚本及 Vina 三种模式。验证集取打乱后的末 100 条，重对接的异常值处理与前两项不同。 |
+| [neat-pocket-atom](#neat-pocket-atom) | 划分、评估 | — | 查到 SPINDR 分区读取和 Gnina 原位评分、局部最小化代码。未核对过滤后的全部样本 ID。 |
+| [pocketflow-denovo](#pocketflow-denovo) | 划分、评估 | — | 查到微调集留出 100 条作验证及有效率、唯一率代码。独立测试集成员和对接流程仍待确认。 |
+| [epmolgen-electrostatics](#epmolgen-electrostatics) | 划分、评估 | — | 查到微调集留出 100 条作验证及有效率、唯一率代码。十靶点 ChemScore 仍只有论文依据。 |
+| [flag-motifs](#flag-motifs) | 划分 | — | 确认采样按 test 名单取样并跳过无法映射的名称。训练和采样指向不同数据目录，不能据此认定两者样本一致。 |
+| [cbyg-properties](#cbyg-properties) | 评估 | — | 查到补充包的 Vina 分支。默认 10 次与论文 100 次有差别，SMINA 和 GNINA 仍需另核。 |
+| [diffint-hbond](#diffint-hbond) | 评估 | — | 确认按截断前的全部批次统计有效率。93 个口袋的氢键恢复率仍缺对应实现。 |
+| [diffpharma-constraints](#diffpharma-constraints) | 评估 | — | 确认按截断前的全部批次统计有效率。残基相互作用余弦相似度和重对接仍待核实。 |
+| [yueldesign-joint](#yueldesign-joint) | 评估 | — | 确认连通性、环大小及凯库勒化检查，统计含重试。结构相似性与 CDK2 对接仍缺对应脚本。 |
+| [d3fg-groups](#d3fg-groups) | 权重、评估 | 权重 | 原始压缩包中已定位评估脚本，默认模式名与重对接分支不一致。CBGBench 两阶段文件均可见，原版模型和尺寸预测器仍待核对。 |
+| [diffbp-joint](#diffbp-joint) | 权重、评估 | 权重 | 查到 CBGBench 的 Vina 三种模式。权重目录未见 DiffBP 文件，论文的 Gnina CNN 分数须单独看待。 |
+| [targetdiff-pocket](#targetdiff-pocket) | 权重 | 权重 | 原仓库所需 pretrained_diffusion.pt 的目录未核实。CBGBench 同名方法的文件不能直接替代。 |
+| [pilot-base](#pilot-base) | 权重 | 权重 | 作者 README 仍保留占位文字，未找到基础生成器的权重清单。 |
+| [pilot-guided](#pilot-guided) | 权重 | 权重 | 还缺与该版本匹配的生成器及引导预测器文件清单。 |
+| [pidiff-denovo](#pidiff-denovo) | 权重 | 权重 | 配置指向本地日志目录，已提供的对接结果文件无法充当生成器权重。 |
+| [binddm-context](#binddm-context) | 权重 | 权重 | 配置中只有检查点目录占位符，未能核实训练完成的文件。 |
+| [tagmol-guided](#tagmol-guided) | 权重 | 权重 | 共享链接曾有访问失败报告，未核实主模型及各引导模型的文件清单。 |
+| [pmdm-lead](#pmdm-lead) | 划分、评估 | 划分 | 查到 SA、QED 代码。文档示例为 2VUK，脚本默认为 4yhj，缺先导优化研究对应的样本名单。 |
+| [graphbp-atom](#graphbp-atom) | 划分、评估 | 划分 | 查到成键后、UFF 前的有效性统计。缺 selected_test_targets.types 子集，后续 Gnina 评分只有论文依据。 |
+| [topmt-mapping](#topmt-mapping) | 划分 | 划分 | 训练加载器会打乱输入文件，未找到拓扑映射任务的训练、验证和测试名单。 |
+| [topmt-scaffold](#topmt-scaffold) | 划分 | 划分 | 缺骨架任务对应的分区清单，拓扑训练与原子类型分配使用的数据需分别追溯。 |
+| [fraggen-dihedral](#fraggen-dihedral) | 评估 | 评估 | 共享采样器会过滤重复和断连结果，尚无二面角版本对应的 Vina 模式及指标聚合代码。 |
+| [fraggen-geomgnn](#fraggen-geomgnn) | 评估 | 评估 | 缺笛卡尔坐标版本的评估入口，未确认其姿势处理方式和分母。 |
+| [fraggen-geomopt](#fraggen-geomopt) | 评估 | 评估 | 缺几何优化版本的独立评估记录，不能从版本名推断 Vina 也做了最小化。 |
+| [autofragdiff-scaffold](#autofragdiff-scaffold) | 评估 | 评估 | 当前脚本中拒绝采样开关只触发提示，未见骨架子集如何调用最终 QVina2 评估。 |
+| [lingo3dmol-tokens](#lingo3dmol-tokens) | 划分、评估 | 评估 | 查到 101 条 DUD-E 测试路径。仍缺 Glide SP 三种模式脚本，训练集排除名单也未重建。 |
+| [voxbind-denovo](#voxbind-denovo) | 权重、评估 | 权重、评估 | 作者曾说明权重尚未获准公开。文件示例仅统计去重结果，缺对应的 CrossDocked 评估脚本。 |
+| [voxbind-seed](#voxbind-seed) | 权重、评估 | 权重、评估 | 缺可核实的权重及 6AU3 配体初始化示例的独立评估流程。 |
+| [ed2mol-density](#ed2mol-density) | 划分、评估 | 划分、评估 | 缺不同训练阶段分区和 SMINA 评估脚本。生成中的密度匹配分数用途不同。 |
+| [edmolgpt-calculated](#edmolgpt-calculated) | 划分、评估 | 划分、评估 | 输入目录未标明 101 个 CalED 受体的归属。还缺 ECFP4 恢复率和 Glide SP 脚本。 |
+| [sculptdrug-denovo](#sculptdrug-denovo) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 仓库有生成结果和汇总日志，缺生成入口、权重、精确划分和生成日志的评估脚本。 |
+| [wang-ed-experimental](#wang-ed-experimental) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 部分代码需向作者申请。尚缺可核实的入口、权重、阶段划分和 HPK1 评估代码。 |
+| [flexsbdd-apo](#flexsbdd-apo) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 作者仓库目前仅见发布预告，缺可执行入口、权重、apo 配对名单和三种对接模式实现。 |
+| [dynamicflow-apo-like](#dynamicflow-apo-like) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 论文报告 50 个复合物并排除 6SD9，缺入口、权重、测试名单和逐靶点择优脚本。 |
+| [molcode-sbdd](#molcode-sbdd) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 现有无条件采样入口无法核实口袋任务。缺该任务的入口、权重、CrossDocked 划分和 QVina 评估。 |
+| [decode-position](#decode-position) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 尚未定位该版本的作者实现。缺入口、权重、分区和三种 Vina 模式，不能直接沿用基础模型。 |
+| [diffdecip-scaffold](#diffdecip-scaffold) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 论文给出 76,370 个训练元组和 49 个测试元组。缺入口、权重、元组索引及保守性子集评估代码。 |
+| [difffbdd-fragments](#difffbdd-fragments) | 入口、权重、划分、评估 | 入口、权重、划分、评估 | 论文指定的 GitHub 路径未能访问。入口、权重、划分和计分流程均待确认。 |
+
+Each row links to the sources below. A verified evaluation may cover only chemical validity or other explicitly named metrics. A known split selector does not certify the exact examples or exclude leakage.
 
 ## Evidence by configuration
 
@@ -35,45 +86,45 @@ The first 26 configurations were checked on 2026-12-21. The other 48 were checke
 | [BInD · Predefined receptor file](#bind-pocket) | Code inspected | File listed | Code inspected | Code inspected |
 | [BInD · Reference-selected site](#bind-ref) | Code inspected | File listed | Code inspected | Code inspected |
 | [BindDM · Binding subcomplex selection](#binddm-context) | Code inspected | Unverified | Code inspected | Code inspected |
-| [CByG · Property gradient integration](#cbyg-properties) | Code inspected | File listed | Code inspected | Paper reports |
+| [CByG · Property gradient integration](#cbyg-properties) | Code inspected | File listed | Code inspected | Code inspected |
 | [conDitar-dev · Developability-aware generation](#conditar-properties) | Code inspected | File listed | Code inspected | Code inspected |
-| [D3FG · Functional-group construction](#d3fg-groups) | Code inspected | Partial evidence | Code inspected | Paper reports |
+| [D3FG · Functional-group construction](#d3fg-groups) | Code inspected | Partial evidence | Code inspected | Code inspected |
 | [DeCoDe · Position and conformation factors](#decode-position) | Unverified | Unverified | Paper reports | Paper reports |
 | [DecompDiff · External beta priors](#decompdiff-beta) | Code inspected | File listed | Code inspected | Code inspected |
 | [DecompDiff · Reference decomposition](#decompdiff-ref) | Code inspected | File listed | Code inspected | Code inspected |
 | [DecompOpt · Local molecular optimization](#decompopt-local) | Code inspected | File listed | Code inspected | Code inspected |
 | [DeepICL · Heuristic interactions without a reference ligand](#deepicl-heuristic) | Code inspected | File listed | Code inspected | Code inspected |
-| [DiffBP · Joint ligand atom generation](#diffbp-joint) | Code inspected | Partial evidence | Code inspected | Paper reports |
+| [DiffBP · Joint ligand atom generation](#diffbp-joint) | Code inspected | Partial evidence | Code inspected | Code inspected |
 | [DiffDecip · Scaffold decoration](#diffdecip-scaffold) | Unverified | Unverified | Paper reports | Paper reports |
 | [DiffFBDD · Pocket-conditioned fragment generation](#difffbdd-fragments) | Unverified | Unverified | Unverified | Partial evidence |
 | [DiffGui · Prepared pocket mode](#diffgui-pocket) | Code inspected | File listed | Code inspected | Code inspected |
-| [DiffInt · Specified hydrogen bonds](#diffint-hbond) | Code inspected | File listed | Code inspected | Paper reports |
+| [DiffInt · Specified hydrogen bonds](#diffint-hbond) | Code inspected | File listed | Code inspected | Code inspected |
 | [DiffLinker · Linker between supplied fragments](#difflinker-full) | Code inspected | File listed | Code inspected | Code inspected |
-| [DiffPharma · Interaction constraints](#diffpharma-constraints) | Code inspected | File listed | Code inspected | Paper reports |
+| [DiffPharma · Interaction constraints](#diffpharma-constraints) | Code inspected | File listed | Code inspected | Code inspected |
 | [DiffSBDD · Conditional full atom / reference-defined pocket](#diffsbdd-ref) | Code inspected | File listed | Code inspected | Code inspected |
 | [DiffSBDD · Conditional full atom / residue-defined pocket](#diffsbdd-residues) | Code inspected | File listed | Code inspected | Code inspected |
 | [DrugGPS · Motif-based / subpocket prototypes](#druggps-motif) | Code inspected | File listed | Code inspected | Code inspected |
 | [DynamicFlow · Predicted apo-like starting pocket](#dynamicflow-apo-like) | Unverified | Unverified | Paper reports | Paper reports |
 | [ED2Mol · Predicted density and fragment extension](#ed2mol-density) | Code inspected | File listed | Partial evidence | Paper reports |
 | [EDMolGPT · Holo-filler density with reference cues](#edmolgpt-calculated) | Code inspected | File listed | Paper reports | Paper reports |
-| [EPMolGen · Pocket with topology](#epmolgen-electrostatics) | Code inspected | File listed | Paper reports | Paper reports |
-| [FLAG · Sequential motif construction](#flag-motifs) | Code inspected | File listed | Partial evidence | Code inspected |
+| [EPMolGen · Pocket with topology](#epmolgen-electrostatics) | Code inspected | File listed | Code inspected | Code inspected |
+| [FLAG · Sequential motif construction](#flag-motifs) | Code inspected | File listed | Code inspected | Code inspected |
 | [FlexSBDD · Local protein adjustment](#flexsbdd-apo) | Unverified | Unverified | Paper reports | Paper reports |
 | [FLOWR · Full protein file and ligand-defined crop](#flowr-pdb) | Code inspected | File listed | Code inspected | Code inspected |
 | [FLOWR · Prepared pocket file](#flowr-pocket) | Code inspected | File listed | Code inspected | Code inspected |
 | [FragGen · Dihedral prediction variant](#fraggen-dihedral) | Code inspected | File listed | Code inspected | Paper reports |
 | [FragGen · GeomGNN variant](#fraggen-geomgnn) | Code inspected | File listed | Code inspected | Paper reports |
 | [FragGen · GeomOPT variant](#fraggen-geomopt) | Code inspected | File listed | Code inspected | Paper reports |
-| [FuncBind · Small-molecule branch](#funcbind-small) | Code inspected | File listed | Paper reports | Paper reports |
-| [GraphBP · Atom placement in a specified site](#graphbp-atom) | Code inspected | File listed | Partial evidence | Paper reports |
+| [FuncBind · Small-molecule branch](#funcbind-small) | Code inspected | File listed | Code inspected | Code inspected |
+| [GraphBP · Atom placement in a specified site](#graphbp-atom) | Code inspected | File listed | Partial evidence | Code inspected |
 | [IPDiff · Learned interaction prior](#ipdiff-prior) | Code inspected | File listed | Code inspected | Code inspected |
 | [IRDiff · Retrieved ligand references](#irdiff-retrieval) | Code inspected | File listed | Code inspected | Code inspected |
 | [KGDiff · Knowledge-guided diffusion](#kgdiff-guided) | Code inspected | File listed | Code inspected | Code inspected |
 | [LiGAN · Prior sampling in a receptor grid](#ligan-prior) | Code inspected | File listed | Code inspected | Code inspected |
-| [Lingo3DMol · Contact-aware 3D tokens](#lingo3dmol-tokens) | Code inspected | File listed | Paper reports | Paper reports |
+| [Lingo3DMol · Contact-aware 3D tokens](#lingo3dmol-tokens) | Code inspected | File listed | Code inspected | Paper reports |
 | [MolCode · Joint topology and coordinates](#molcode-sbdd) | Unverified | Unverified | Paper reports | Paper reports |
 | [MolCRAFT · Whole PDB + SDF wrapper](#molcraft-pdb) | Code inspected | File listed | Code inspected | Code inspected |
-| [NEAT-POCKET · Hydrogen-aware atom generation](#neat-pocket-atom) | Code inspected | File listed | Paper reports | Paper reports |
+| [NEAT-POCKET · Hydrogen-aware atom generation](#neat-pocket-atom) | Code inspected | File listed | Code inspected | Code inspected |
 | [NucleusDiff · Prepared pocket with manifold constraints](#nucleusdiff-pocket) | Code inspected | File listed | Code inspected | Code inspected |
 | [OMTRA · Pocket center](#omtra-center) | Code inspected | File listed | Code inspected | Code inspected |
 | [OMTRA · Reference ligand](#omtra-ref) | Code inspected | File listed | Code inspected | Code inspected |
@@ -83,9 +134,9 @@ The first 26 configurations were checked on 2026-12-21. The other 48 were checke
 | [PILOT · Pocket-conditioned / unguided](#pilot-base) | Code inspected | Unverified | Code inspected | Code inspected |
 | [PILOT · Multi-objective guidance](#pilot-guided) | Code inspected | Unverified | Code inspected | Code inspected |
 | [PMDM · De novo / dual diffusion](#pmdm-denovo) | Code inspected | File listed | Code inspected | Code inspected |
-| [PMDM · Lead optimization / seed fragment](#pmdm-lead) | Code inspected | File listed | Partial evidence | Paper reports |
+| [PMDM · Lead optimization / seed fragment](#pmdm-lead) | Code inspected | File listed | Partial evidence | Code inspected |
 | [Pocket2Mol · De novo / atom growth](#pocket2mol-denovo) | Code inspected | File listed | Code inspected | Code inspected |
-| [PocketFlow · De novo / knowledge-guided flow](#pocketflow-denovo) | Code inspected | File listed | Partial evidence | Partial evidence |
+| [PocketFlow · De novo / knowledge-guided flow](#pocketflow-denovo) | Code inspected | File listed | Code inspected | Code inspected |
 | [PocketXMol · Coordinate-defined pocket](#pocketxmol-center) | Code inspected | File listed | Code inspected | Code inspected |
 | [PocketXMol · Ligand-defined pocket](#pocketxmol-ref) | Code inspected | File listed | Code inspected | Code inspected |
 | [ResGen · De novo / multiscale](#resgen-denovo) | Code inspected | File listed | Code inspected | Code inspected |
@@ -99,7 +150,7 @@ The first 26 configurations were checked on 2026-12-21. The other 48 were checke
 | [VoxBind · De novo / walk-jump](#voxbind-denovo) | Code inspected | Unverified | Code inspected | Paper reports |
 | [VoxBind · Ligand-initialized Langevin chain](#voxbind-seed) | Code inspected | Unverified | Code inspected | Partial evidence |
 | [Wang et al. (2022) · Experimental pocket density](#wang-ed-experimental) | By request | Unverified | Partial evidence | Paper reports |
-| [YuelDesign · Joint protein–ligand diffusion](#yueldesign-joint) | Code inspected | File listed | Code inspected | Paper reports |
+| [YuelDesign · Joint protein–ligand diffusion](#yueldesign-joint) | Code inspected | File listed | Code inspected | Code inspected |
 
 ## ar-box
 
@@ -248,7 +299,7 @@ The benchmark analyzer runs calculate_qvina2_score in the qvina branch. In the i
 
 ## autofragdiff-scaffold
 
-**[AutoFragDiff · Scaffold extension from the test ligand](https://qianrong0709.github.io/PocketLens/#/methods/autofragdiff?config=autofragdiff-scaffold)** · [Original paper](https://arxiv.org/abs/2401.05370) · Checked 2026-12-23
+**[AutoFragDiff · Scaffold extension from the test ligand](https://qianrong0709.github.io/PocketLens/#/methods/autofragdiff?config=autofragdiff-scaffold)** · [Original paper](https://arxiv.org/abs/2401.05370) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -270,9 +321,9 @@ The extension loop indexes the first 100 test pairs in split_by_name.pt. Skippin
 
 **Evaluation protocol** · Partial evidence
 
-The scaffold script offers docking-based fragment acceptance. The separate benchmark analyzer exposes QVina2, but the exact final evaluation of this scaffold subset was not established.
+The CLI describes docking-based fragment acceptance. In this revision the rejection_sampling flag only triggers a message. The wrapper skips reconstruction failures before export. The separate QVina2 analyzer does not establish a final evaluation on this scaffold subset.
 
-[extend_scaffold_crossdock.py#L43-L52](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L43-L52) · [analyze_generated_pocket_mols.py#L167-L182](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/analyze_generated_pocket_mols.py#L167-L182)
+[extend_scaffold_crossdock.py#L46-L49](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L46-L49) · [extend_scaffold_crossdock.py#L69-L74](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L69-L74) · [extend_scaffold_crossdock.py#L208-L217](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L208-L217) · [extend_scaffold_crossdock.py#L43-L52](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L43-L52) · [analyze_generated_pocket_mols.py#L167-L182](https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/analyze_generated_pocket_mols.py#L167-L182)
 
 
 ## bind-pocket
@@ -335,7 +386,7 @@ The Vina helper distinguishes score_only, minimize and dock. Its own default is 
 
 ## binddm-context
 
-**[BindDM · Binding subcomplex selection](https://qianrong0709.github.io/PocketLens/#/methods/binddm?config=binddm-context)** · [Original paper](https://ojs.aaai.org/index.php/AAAI/article/download/29162/30198) · Checked 2026-12-21
+**[BindDM · Binding subcomplex selection](https://qianrong0709.github.io/PocketLens/#/methods/binddm?config=binddm-context)** · [Original paper](https://ojs.aaai.org/index.php/AAAI/article/download/29162/30198) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -364,7 +415,7 @@ evaluate.py defaults to vina_score. Scores and locally minimizes the generated p
 
 ## cbyg-properties
 
-**[CByG · Property gradient integration](https://qianrong0709.github.io/PocketLens/#/methods/cbyg?config=cbyg-properties)** · [Original paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html) · Checked 2026-12-21
+**[CByG · Property gradient integration](https://qianrong0709.github.io/PocketLens/#/methods/cbyg?config=cbyg-properties)** · [Original paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -384,11 +435,11 @@ The saved pl_tr configuration selects CrossDocked pocket10 with crossdocked_pock
 
 [NeurIPS supplement (ZIP) → source_code.zip → CByG/checkpoints/config.yaml, lines 28–44](https://proceedings.neurips.cc/paper_files/paper/2025/file/b6d0df730c5976ad918bbf4fb30afe7d-Supplemental-Conference.zip) · [NeurIPS supplement (ZIP) → source_code.zip → CByG/train_bfn_for_sample.py, lines 40–65](https://proceedings.neurips.cc/paper_files/paper/2025/file/b6d0df730c5976ad918bbf4fb30afe7d-Supplemental-Conference.zip)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The study uses 100 proposals per test protein across 100 proteins. Its score and docking columns span Vina, SMINA and GNINA. The packaged checkpoint configuration says 10 samples and vina_score. A default run would not establish this table.
+The supplementary evaluator computes direct scoring and minimization in both vina_score and vina_dock, adding redocking only for vina_dock. Its QVina branch raises NotImplementedError. The saved configuration specifies 10 samples and vina_score. The paper uses 100 proposals per protein across 100 proteins and includes SMINA and GNINA. Those columns remain paper-level evidence.
 
-[Section 6, Table 1](https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html) · [NeurIPS supplement (ZIP) → source_code.zip → CByG/checkpoints/config.yaml, lines 83–91](https://proceedings.neurips.cc/paper_files/paper/2025/file/b6d0df730c5976ad918bbf4fb30afe7d-Supplemental-Conference.zip)
+[NeurIPS supplement (ZIP) → source_code.zip → CByG/checkpoints/config.yaml, lines 83–91](https://proceedings.neurips.cc/paper_files/paper/2025/file/b6d0df730c5976ad918bbf4fb30afe7d-Supplemental-Conference.zip) · [Section 6, Table 1](https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html)
 
 
 ## conditar-properties
@@ -422,7 +473,7 @@ The README example selects vina_score. evaluate_mol.py computes direct and local
 
 ## d3fg-groups
 
-**[D3FG · Functional-group construction](https://qianrong0709.github.io/PocketLens/#/methods/d3fg?config=d3fg-groups)** · [Original paper](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6cdd4ce9330025967dd1ed0bed3010f5-Abstract.html) · Checked 2026-12-21
+**[D3FG · Functional-group construction](https://qianrong0709.github.io/PocketLens/#/methods/d3fg?config=d3fg-groups)** · [Original paper](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6cdd4ce9330025967dd1ed0bed3010f5-Abstract.html) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -432,9 +483,9 @@ The original archive contains generate.py and configs/generate/fg_linker_stage.y
 
 **Model weights** · Partial evidence
 
-CBGBench names 951000.pt and 4840000.pt for separate stages, but its weight table is unfinished. The original archive does not establish an accessible trained pair.
+The authors released the sequential strategy. The later CBGBench listing contains two distinct pretrained.pt files, one each for functional groups and linkers. These files belong to the benchmark. The original archive still lacks a verified matching model and size predictors.
 
-[README.MD#L144-L165](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/README.MD#L144-L165) · [configs/denovo/test/d3fg_fg.yml#L1-L4](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_fg.yml#L1-L4) · [configs/denovo/test/d3fg_linker.yml#L1-L4](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_linker.yml#L1-L4) · [d3fg.zip → d3fg/generate.py, runner and size models](https://github.com/EDAPINENUT/D3FG/blob/4a14484cd3e6bb0f214b52dc11de472b3bbafa67/d3fg.zip)
+[CBGBench README.MD#L241-L262](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L241-L262) · [CBGBench · denovo/d3fg_fg/pretrained.pt](https://drive.google.com/drive/folders/1v9hd3ePyxT2Aafe0W3gnb8kY9mJ8Jag0) · [CBGBench · denovo/d3fg_linker/pretrained.pt](https://drive.google.com/drive/folders/1McIrjPCD15A5Ayhl2w1gosgnQpqheWGM) · [D3FG issue 1 · release scope](https://github.com/EDAPINENUT/D3FG/issues/1#issuecomment-2350891259) · [CBGBench issue 13 · FG upload](https://github.com/EDAPINENUT/CBGBench/issues/13#issuecomment-2682430029) · [README.MD#L144-L165](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/README.MD#L144-L165) · [configs/denovo/test/d3fg_fg.yml#L1-L4](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_fg.yml#L1-L4) · [configs/denovo/test/d3fg_linker.yml#L1-L4](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_linker.yml#L1-L4) · [d3fg.zip → d3fg/generate.py, runner and size models](https://github.com/EDAPINENUT/D3FG/blob/4a14484cd3e6bb0f214b52dc11de472b3bbafa67/d3fg.zip)
 
 **Dataset split** · Code inspected
 
@@ -442,16 +493,16 @@ The original two-stage file uses crossdocked_pocket10 and split_by_name.pt. CBGB
 
 [d3fg.zip → d3fg/configs/generate/fg_linker_stage.yml, dataset](https://github.com/EDAPINENUT/D3FG/blob/4a14484cd3e6bb0f214b52dc11de472b3bbafa67/d3fg.zip) · [configs/denovo/test/d3fg_fg.yml#L6-L10](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_fg.yml#L6-L10) · [p. 7, experimental setup](https://arxiv.org/pdf/2306.13769)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The study collects 100 valid molecules per pocket, reconstructs bonds with Open Babel and refines with UFF before evaluation. Vina and Gnina docking are distinct metrics. The CBGBench configuration requests 200 samples.
+The archive exposes separate Vina and Gnina branches. Its default list includes vina_full while the redocking branch checks vina_dock. Default redocking cannot be inferred. The paper reports 100 valid molecules per pocket with Open Babel reconstruction and UFF refinement. CBGBench requests 200 samples.
 
-[pp. 7–8, setup and affinity evaluation](https://arxiv.org/pdf/2306.13769) · [configs/denovo/test/d3fg_fg.yml#L38-L41](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_fg.yml#L38-L41)
+[d3fg.zip → d3fg/evaluate.py, lines 35–55 and 78–85](https://github.com/EDAPINENUT/D3FG/blob/4a14484cd3e6bb0f214b52dc11de472b3bbafa67/d3fg.zip) · [pp. 7–8, setup and affinity evaluation](https://arxiv.org/pdf/2306.13769) · [configs/denovo/test/d3fg_fg.yml#L38-L41](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/d3fg_fg.yml#L38-L41)
 
 
 ## decode-position
 
-**[DeCoDe · Position and conformation factors](https://qianrong0709.github.io/PocketLens/#/methods/decode?config=decode-position)** · [Original paper](https://proceedings.mlr.press/v306/yang26z.html) · Checked 2026-12-21
+**[DeCoDe · Position and conformation factors](https://qianrong0709.github.io/PocketLens/#/methods/decode?config=decode-position)** · [Original paper](https://proceedings.mlr.press/v306/yang26z.html) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -596,7 +647,7 @@ evaluate.py computes validity, uniqueness among valid molecules and novelty amon
 
 ## diffbp-joint
 
-**[DiffBP · Joint ligand atom generation](https://qianrong0709.github.io/PocketLens/#/methods/diffbp?config=diffbp-joint)** · [Original paper](https://doi.org/10.1039/D4SC05894A) · Checked 2026-12-21
+**[DiffBP · Joint ligand atom generation](https://qianrong0709.github.io/PocketLens/#/methods/diffbp?config=diffbp-joint)** · [Original paper](https://doi.org/10.1039/D4SC05894A) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -606,9 +657,9 @@ The paper repository delegates to CBGBench. Its sample.py names configs/denovo/t
 
 **Model weights** · Partial evidence
 
-The benchmark names 4848000.pt, but its pretrained-weight table is unfinished. A matching accessible weight file was not verified.
+The author-linked benchmark YAML names 4848000.pt. A later README illustrates pretrained.pt. The inspected de novo folder listed five subfolders and no DiffBP entry. This leaves the matching checkpoint unresolved.
 
-[configs/denovo/test/diffbp.yml#L1-L4](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/diffbp.yml#L1-L4) · [README.MD#L144-L165](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/README.MD#L144-L165)
+[CBGBench README.MD#L241-L262](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L241-L262) · [CBGBench configs/denovo/test/diffbp.yml#L1-L9](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/configs/denovo/test/diffbp.yml#L1-L9) · [CBGBench · de novo folder listing](https://drive.google.com/drive/folders/1uWQVc07Zp9jDHP3CmLhPx9NSWi1qk08T) · [configs/denovo/test/diffbp.yml#L1-L4](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/diffbp.yml#L1-L4) · [README.MD#L144-L165](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/README.MD#L144-L165)
 
 **Dataset split** · Code inspected
 
@@ -616,16 +667,16 @@ CBGBench uses the v1.1 pocket10 data with split_by_name_10m.pt. The original pap
 
 [configs/denovo/test/diffbp.yml#L6-L12](https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/diffbp.yml#L6-L12) · [Section 5.1, datasets](https://arxiv.org/pdf/2211.11214)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The original paper uses the Gnina CNN affinity estimate for relative binding and the share of better-than-reference proposals. The benchmark implementation can have a different evaluator.
+The author-linked benchmark runs all three modes and reports means and medians before a separate negative-docking-score filter. The paper instead reports Gnina CNN affinity and the share of better-than-reference proposals. Do not compare these columns directly.
 
-[Section 5.1, metrics](https://arxiv.org/pdf/2211.11214)
+[CBGBench evaluate_scripts/evaluate_chem_single.py#L44-L63](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate_chem_single.py#L44-L63) · [CBGBench evaluate_scripts/evaluate_chem_single.py#L123-L135](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate_chem_single.py#L123-L135) · [CBGBench evaluate_scripts/evaluate.sh#L19-L28](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate.sh#L19-L28) · [CBGBench README.MD#L206-L213](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L206-L213) · [Section 5.1, metrics](https://arxiv.org/pdf/2211.11214)
 
 
 ## diffdecip-scaffold
 
-**[DiffDecip · Scaffold decoration](https://qianrong0709.github.io/PocketLens/#/methods/diffdecip?config=diffdecip-scaffold)** · [Original paper](https://arxiv.org/abs/2505.05874) · Checked 2026-12-21
+**[DiffDecip · Scaffold decoration](https://qianrong0709.github.io/PocketLens/#/methods/diffdecip?config=diffdecip-scaffold)** · [Original paper](https://arxiv.org/abs/2505.05874) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -654,7 +705,7 @@ The authors sample 100 candidates per test pocket and calculate Vina scores usin
 
 ## difffbdd-fragments
 
-**[DiffFBDD · Pocket-conditioned fragment generation](https://qianrong0709.github.io/PocketLens/#/methods/difffbdd?config=difffbdd-fragments)** · [Original paper](https://doi.org/10.1109/JBHI.2024.3491318) · Checked 2026-12-21
+**[DiffFBDD · Pocket-conditioned fragment generation](https://qianrong0709.github.io/PocketLens/#/methods/difffbdd?config=difffbdd-fragments)** · [Original paper](https://doi.org/10.1109/JBHI.2024.3491318) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -712,7 +763,7 @@ The pocket sampling branch computes score_only at exhaustiveness 16. The batch e
 
 ## diffint-hbond
 
-**[DiffInt · Specified hydrogen bonds](https://qianrong0709.github.io/PocketLens/#/methods/diffint?config=diffint-hbond)** · [Original paper](https://doi.org/10.1021/acs.jcim.4c01385) · Checked 2026-12-21
+**[DiffInt · Specified hydrogen bonds](https://qianrong0709.github.io/PocketLens/#/methods/diffint?config=diffint-hbond)** · [Original paper](https://doi.org/10.1021/acs.jcim.4c01385) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -732,11 +783,11 @@ CrossDocked split_by_name.pt. Preprocessing samples 300 training entries for val
 
 [process_crossdock.py#L274-L286](https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/process_crossdock.py#L274-L286)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The main benchmark generates 100 ligands for each of 100 proteins. Hydrogen-bond reconstruction uses raw poses from 93 pockets with reference bonds. Its ratio can exceed one.
+The test loop reports validity using non-null processed molecules divided by all attempted batch slots, before truncating the saved outputs. The paper evaluates hydrogen-bond reconstruction on 93 pockets with reference bonds. The raw-pose ratio may exceed one. The interaction metric and docking setup remain unverified in this route.
 
-[Results, Table 1 and hydrogen-bond reconstruction](https://doi.org/10.1021/acs.jcim.4c01385) · [Table 4, DiffInt and footnote b](https://doi.org/10.1039/D6DD00558F)
+[test_npz.py#L136-L172](https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/test_npz.py#L136-L172) · [Results, Table 1 and hydrogen-bond reconstruction](https://doi.org/10.1021/acs.jcim.4c01385) · [Table 4, DiffInt and footnote b](https://doi.org/10.1039/D6DD00558F)
 
 
 ## difflinker-full
@@ -770,7 +821,7 @@ The supplied metric script checks fragment-aware validity, uniqueness and novelt
 
 ## diffpharma-constraints
 
-**[DiffPharma · Interaction constraints](https://qianrong0709.github.io/PocketLens/#/methods/diffpharma?config=diffpharma-constraints)** · [Original paper](https://doi.org/10.1038/s44386-026-00040-x) · Checked 2026-12-21
+**[DiffPharma · Interaction constraints](https://qianrong0709.github.io/PocketLens/#/methods/diffpharma?config=diffpharma-constraints)** · [Original paper](https://doi.org/10.1038/s44386-026-00040-x) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -790,11 +841,11 @@ CrossDocked split_by_name.pt. Preprocessing samples 300 training entries for val
 
 [process_crossdock.py#L274-L286](https://github.com/sekijima-lab/DiffPharma/blob/3ef781142cab3accaddab03b8ec4be860e878eed/process_crossdock.py#L274-L286) · [Methods, clustering and data split](https://doi.org/10.1038/s44386-026-00040-x)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-For each of 100 test complexes, 100 ligands are generated. Cosine similarity compares residue-wise interaction patterns to the reference. The Vina-GPU+ redocking illustration is a separate analysis.
+The test loop reports validity using non-null processed molecules divided by all attempted batch slots, before truncating the saved outputs. The paper uses residue-wise cosine similarity. Its Vina-GPU+ example concerns redocking. The interaction metric and docking setup remain unverified in this route.
 
-[Results, interaction reproducibility and Fig. 5](https://doi.org/10.1038/s44386-026-00040-x) · [Supplementary Tables 1–3](https://static-content.springer.com/esm/art%3A10.1038%2Fs44386-026-00040-x/MediaObjects/44386_2026_40_MOESM1_ESM.pdf)
+[test_npz.py#L173-L209](https://github.com/sekijima-lab/DiffPharma/blob/3ef781142cab3accaddab03b8ec4be860e878eed/test_npz.py#L173-L209) · [Results, interaction reproducibility and Fig. 5](https://doi.org/10.1038/s44386-026-00040-x) · [Supplementary Tables 1–3](https://static-content.springer.com/esm/art%3A10.1038%2Fs44386-026-00040-x/MediaObjects/44386_2026_40_MOESM1_ESM.pdf)
 
 
 ## diffsbdd-ref
@@ -886,7 +937,7 @@ The separate sample_new.py helper scores, minimizes and redocks with exhaustiven
 
 ## dynamicflow-apo-like
 
-**[DynamicFlow · Predicted apo-like starting pocket](https://qianrong0709.github.io/PocketLens/#/methods/dynamicflow?config=dynamicflow-apo-like)** · [Original paper](https://openreview.net/forum?id=9qS3HzSDNv) · Checked 2026-12-21
+**[DynamicFlow · Predicted apo-like starting pocket](https://qianrong0709.github.io/PocketLens/#/methods/dynamicflow?config=dynamicflow-apo-like)** · [Original paper](https://openreview.net/forum?id=9qS3HzSDNv) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -915,7 +966,7 @@ The reported Vina Score is Vina minimize. For each target the study selects the 
 
 ## ed2mol-density
 
-**[ED2Mol · Predicted density and fragment extension](https://qianrong0709.github.io/PocketLens/#/methods/ed2mol?config=ed2mol-density)** · [Original paper](https://doi.org/10.1038/s42256-025-01095-7) · Checked 2026-12-21
+**[ED2Mol · Predicted density and fragment extension](https://qianrong0709.github.io/PocketLens/#/methods/ed2mol?config=ed2mol-density)** · [Original paper](https://doi.org/10.1038/s42256-025-01095-7) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -937,14 +988,14 @@ The PDB density extraction and ZINC fragment extension training data are distinc
 
 **Evaluation protocol** · Paper reports
 
-In the de novo comparison the authors request 1,000 outputs per baseline, minimize with SMINA and retain successful generations. Binding efficiency divides minimized affinity by heavy-atom count. PoseBusters pass and failure rates have different directions.
+In the de novo comparison the authors request 1,000 outputs per baseline, minimize with SMINA and retain successful generations. Binding efficiency divides minimized affinity by heavy-atom count. PoseBusters pass and failure rates have different directions. The generation code uses density fit and interaction scores internally. Those calculations cannot establish the reported SMINA procedure.
 
-[Section S3, implementation of baselines and Supplementary Tables 1–3](https://static-content.springer.com/esm/art%3A10.1038%2Fs42256-025-01095-7/MediaObjects/42256_2025_1095_MOESM1_ESM.pdf) · [Table 4, separate hit-optimization example](https://doi.org/10.1039/D6DD00558F)
+[Generate.py#L122-L132](https://github.com/pineappleK/ED2Mol/blob/3205639a1bf0d8d126f67e7f2a88e48387f5e32a/Generate.py#L122-L132) · [Generate.py#L151-L159](https://github.com/pineappleK/ED2Mol/blob/3205639a1bf0d8d126f67e7f2a88e48387f5e32a/Generate.py#L151-L159) · [Section S3, implementation of baselines and Supplementary Tables 1–3](https://static-content.springer.com/esm/art%3A10.1038%2Fs42256-025-01095-7/MediaObjects/42256_2025_1095_MOESM1_ESM.pdf) · [Table 4, separate hit-optimization example](https://doi.org/10.1039/D6DD00558F)
 
 
 ## edmolgpt-calculated
 
-**[EDMolGPT · Holo-filler density with reference cues](https://qianrong0709.github.io/PocketLens/#/methods/edmolgpt?config=edmolgpt-calculated)** · [Original paper](https://proceedings.mlr.press/v306/chen26ai.html) · Checked 2026-12-21
+**[EDMolGPT · Holo-filler density with reference cues](https://qianrong0709.github.io/PocketLens/#/methods/edmolgpt?config=edmolgpt-calculated)** · [Original paper](https://proceedings.mlr.press/v306/chen26ai.html) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -960,20 +1011,20 @@ The authors’ folder lists caled_ckpt.pt and exped_ckpt.pt. This record covers 
 
 **Dataset split** · Paper reports
 
-Approximately two million filtered molecules supply calculated-density pretraining. DUD-E has 101 receptors for CalED. The 92 matched experimental structures belong to ExpED.
+Approximately two million filtered molecules supply calculated-density pretraining. DUD-E has 101 receptors for CalED. The 92 matched experimental structures belong to ExpED. The CLI passes an input directory to the evaluation loader. It does not identify which inputs constitute the 101-receptor CalED comparison.
 
-[Section 4.1 and Appendix F.1](https://proceedings.mlr.press/v306/chen26ai.html)
+[main.py#L77-L86](https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L77-L86) · [main.py#L185-L195](https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L185-L195) · [Section 4.1 and Appendix F.1](https://proceedings.mlr.press/v306/chen26ai.html)
 
 **Evaluation protocol** · Paper reports
 
-The paper generates 1,000 molecules per receptor. It evaluates ECFP4 recovery above 0.5 and Glide SP min-in-place versus redocking. The public parser defaults to 100, so sample budgets differ.
+The paper generates 1,000 molecules per receptor. It evaluates ECFP4 recovery above 0.5 and Glide SP min-in-place versus redocking. The public parser defaults to 100, so sample budgets differ. The writer counts saved molecules and skips exceptions. That counter does not measure recovery or affinity.
 
-[Section 4.1, recovery and binding affinity](https://proceedings.mlr.press/v306/chen26ai.html) · [main.py#L185-L190](https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L185-L190)
+[main.py#L172-L181](https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L172-L181) · [Section 4.1, recovery and binding affinity](https://proceedings.mlr.press/v306/chen26ai.html) · [main.py#L185-L190](https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L185-L190)
 
 
 ## epmolgen-electrostatics
 
-**[EPMolGen · Pocket with topology](https://qianrong0709.github.io/PocketLens/#/methods/epmolgen?config=epmolgen-electrostatics)** · [Original paper](https://doi.org/10.1038/s41467-025-65542-0) · Checked 2026-12-23
+**[EPMolGen · Pocket with topology](https://qianrong0709.github.io/PocketLens/#/methods/epmolgen?config=epmolgen-electrostatics)** · [Original paper](https://doi.org/10.1038/s41467-025-65542-0) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -987,22 +1038,22 @@ The root lists model_ckpt.pt. The hard-coded path in the sample script is specif
 
 [model_ckpt.pt](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/model_ckpt.pt) · [sample_main.py#L42-L46](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/sample_main.py#L42-L46)
 
-**Dataset split** · Paper reports
+**Dataset split** · Code inspected
 
-Of 157,960 filtered CrossDocked2020 complexes, 100 were randomly reserved for validation. The ten supplied example targets are a separate evaluation set.
+The fine-tuning script requests 100 validation examples. The loader shuffles indices with seed 0 and assigns the first 100 to validation. The paper reports 157,960 filtered CrossDocked2020 complexes. Recovering exact IDs would also require the original LMDB ordering. The ten test cases are separate.
 
-[Model training · Supplementary Table S11](https://doi.org/10.1038/s41467-025-65542-0) · [README.md#L125-L129](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/README.md#L125-L129)
+[finetuning.py#L33-L35](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/finetuning.py#L33-L35) · [EPMolGen/tools/dataloader.py#L89-L97](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/EPMolGen/tools/dataloader.py#L89-L97) · [Model training · Supplementary Table S11](https://doi.org/10.1038/s41467-025-65542-0) · [README.md#L125-L129](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/README.md#L125-L129)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-Table 1 averages ChemScore results for generated molecules across ten targets. The case-specific Glide analysis has a different scope.
+The generator reports validity as saved SMILES count divided by molecule_number and uniqueness as distinct SMILES divided by saved count. The loop assigns mol only for truthy results and lacks a zero-count guard for uniqueness. Treat failed attempts carefully. ChemScore on the ten targets and the separate Glide case are paper-level evidence.
 
-[Table 1 and Supplementary Table S8](https://doi.org/10.1038/s41467-025-65542-0)
+[EPMolGen/sample.py#L421-L459](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/EPMolGen/sample.py#L421-L459) · [sample_main.py#L93-L96](https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/sample_main.py#L93-L96) · [Table 1 and Supplementary Table S8](https://doi.org/10.1038/s41467-025-65542-0)
 
 
 ## flag-motifs
 
-**[FLAG · Sequential motif construction](https://qianrong0709.github.io/PocketLens/#/methods/flag?config=flag-motifs)** · [Original paper](https://openreview.net/forum?id=Rq13idF0F73) · Checked 2026-12-21
+**[FLAG · Sequential motif construction](https://qianrong0709.github.io/PocketLens/#/methods/flag?config=flag-motifs)** · [Original paper](https://openreview.net/forum?id=Rq13idF0F73) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1016,11 +1067,11 @@ The linked FLAG folder lists pretrained.pt. The separately linked flag_gen.pt co
 
 [FLAG_checkpoint, pretrained.pt](https://drive.google.com/drive/folders/1NI-Tl7YzyMsfljEZXaTxbpuiO7lvUBt9) · [README.md#L42-L50](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/README.md#L42-L50)
 
-**Dataset split** · Partial evidence
+**Dataset split** · Code inspected
 
-The release includes data/split_by_name.pt. The data README describes CrossDocked, but configs/sample.yml points to pdbbind_pocket10. Do not assert identical split membership without checking the files.
+The sampling configuration points to pdbbind_pocket10. The loader drops split names missing from name2id. The sampler selects an indexed item from the test subset. Training points to crossdocked_pocket10. The shared split filename does not establish identical membership.
 
-[configs/sample.yml#L1-L7](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/sample.yml#L1-L7) · [data/README.md#L1-L4](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/data/README.md#L1-L4) · [data/split_by_name.pt](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/data/split_by_name.pt)
+[configs/sample.yml#L1-L4](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/sample.yml#L1-L4) · [utils/datasets/__init__.py#L7-L19](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/utils/datasets/__init__.py#L7-L19) · [motif_sample.py#L502-L509](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/motif_sample.py#L502-L509) · [configs/train_model.yml#L52-L54](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/train_model.yml#L52-L54) · [configs/sample.yml#L1-L7](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/sample.yml#L1-L7) · [data/README.md#L1-L4](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/data/README.md#L1-L4) · [data/split_by_name.pt](https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/data/split_by_name.pt)
 
 **Evaluation protocol** · Code inspected
 
@@ -1031,7 +1082,7 @@ The sampling script scores, optimizes and then docks with Vina. It retrieves the
 
 ## flexsbdd-apo
 
-**[FlexSBDD · Local protein adjustment](https://qianrong0709.github.io/PocketLens/#/methods/flexsbdd?config=flexsbdd-apo)** · [Original paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/60fb8cf8000f0386063fb24ead366330-Abstract-Conference.html) · Checked 2026-12-21
+**[FlexSBDD · Local protein adjustment](https://qianrong0709.github.io/PocketLens/#/methods/flexsbdd?config=flexsbdd-apo)** · [Original paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/60fb8cf8000f0386063fb24ead366330-Abstract-Conference.html) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -1118,7 +1169,7 @@ The PoseBusters evaluator uses the generated ligands, reference ligand and recep
 
 ## fraggen-dihedral
 
-**[FragGen · Dihedral prediction variant](https://qianrong0709.github.io/PocketLens/#/methods/fraggen?config=fraggen-dihedral)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/) · Checked 2026-12-23
+**[FragGen · Dihedral prediction variant](https://qianrong0709.github.io/PocketLens/#/methods/fraggen?config=fraggen-dihedral)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1140,14 +1191,14 @@ The dihedral YAML names the CrossDocked test partition and split_by_name.pt. The
 
 **Evaluation protocol** · Paper reports
 
-The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label.
+The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label. The shared sampler discards very small, duplicate and disconnected outputs before saving. These output filters alone cannot establish the variant-specific scoring protocol.
 
-[Results · molecular properties and geometry variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/)
+[gen_from_pdb.py#L149-L163](https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L149-L163) · [Results · molecular properties and geometry variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/)
 
 
 ## fraggen-geomgnn
 
-**[FragGen · GeomGNN variant](https://qianrong0709.github.io/PocketLens/#/methods/fraggen?config=fraggen-geomgnn)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/) · Checked 2026-12-23
+**[FragGen · GeomGNN variant](https://qianrong0709.github.io/PocketLens/#/methods/fraggen?config=fraggen-geomgnn)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1169,14 +1220,14 @@ The cartesian (GeomGNN) YAML names the CrossDocked test partition and split_by_n
 
 **Evaluation protocol** · Paper reports
 
-The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label.
+The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label. The shared sampler discards very small, duplicate and disconnected outputs before saving. These output filters alone cannot establish the variant-specific scoring protocol.
 
-[Results · molecular properties and geometry variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/)
+[gen_from_pdb.py#L149-L163](https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L149-L163) · [Results · molecular properties and geometry variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/)
 
 
 ## fraggen-geomopt
 
-**[FragGen · GeomOPT variant](https://qianrong0709.github.io/PocketLens/#/methods/fraggen?config=fraggen-geomopt)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/) · Checked 2026-12-23
+**[FragGen · GeomOPT variant](https://qianrong0709.github.io/PocketLens/#/methods/fraggen?config=fraggen-geomopt)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1198,14 +1249,14 @@ The geomopt YAML names the CrossDocked test partition and split_by_name.pt. The 
 
 **Evaluation protocol** · Paper reports
 
-The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label.
+The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label. The shared sampler discards very small, duplicate and disconnected outputs before saving. These output filters alone cannot establish the variant-specific scoring protocol.
 
-[Results · molecular properties and geometry variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/)
+[gen_from_pdb.py#L149-L163](https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L149-L163) · [Results · molecular properties and geometry variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/)
 
 
 ## funcbind-small
 
-**[FuncBind · Small-molecule branch](https://qianrong0709.github.io/PocketLens/#/methods/funcbind?config=funcbind-small)** · [Original paper](https://arxiv.org/abs/2511.15906) · Checked 2026-12-21
+**[FuncBind · Small-molecule branch](https://qianrong0709.github.io/PocketLens/#/methods/funcbind?config=funcbind-small)** · [Original paper](https://arxiv.org/abs/2511.15906) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1219,22 +1270,22 @@ Hugging Face lists nf_unified/model.pt and fb_unified/checkpoint.pth.tar. Both c
 
 [nf_unified and fb_unified directories](https://huggingface.co/mkirchmeyer/funcbind/tree/main) · [README.md#L73-L76](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/README.md#L73-L76)
 
-**Dataset split** · Paper reports
+**Dataset split** · Code inspected
 
-The small-molecule benchmark reports 99,900 train, 100 validation and 100 test pairs. Preprocessing reads split_by_name.pt and exports train/test tensors. Check validation selection separately.
+Preprocessing exports train and test tensors from split_by_name.pt. The loader shuffles data_train.pt with seed 1234 and reserves the last 100 for validation. Test uses data_test.pt. The paper reports 99,900 / 100 / 100. The resulting IDs were not reconstructed.
 
-[p. 6, CrossDocked2020 experiments](https://arxiv.org/abs/2511.15906) · [funcbind/dataset/preprocess_crossdocked.py#L104-L115](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/preprocess_crossdocked.py#L104-L115)
+[funcbind/dataset/dataset_crossdocked.py#L13-L31](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/dataset_crossdocked.py#L13-L31) · [funcbind/dataset/preprocess_crossdocked.py#L111-L115](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/preprocess_crossdocked.py#L111-L115) · [p. 6, CrossDocked2020 experiments](https://arxiv.org/abs/2511.15906) · [funcbind/dataset/preprocess_crossdocked.py#L104-L115](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/preprocess_crossdocked.py#L104-L115)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The small-molecule comparison distinguishes direct scoring, local relaxation and full redocking. Table 1 includes strain and clash metrics. Antibody and macrocycle results use different tasks.
+The CrossDocked evaluator extracts score_only and minimize for vina_score and vina_full. It also reads dock for vina_full or vina_dock. The aggregate script filters score and minimum values above 15 separately. The same cutoff is absent from the dock branch. The paper also reports strain and clashes.
 
-[pp. 6–7, small-molecule metrics and Table 1](https://arxiv.org/abs/2511.15906)
+[funcbind/metrics/metrics_crossdocked.py#L58-L78](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/metrics/metrics_crossdocked.py#L58-L78) · [funcbind/utils/evaluation/docking_vina.py#L189-L208](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/utils/evaluation/docking_vina.py#L189-L208) · [funcbind/metrics/aggregate_metrics.py#L75-L98](https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/metrics/aggregate_metrics.py#L75-L98) · [pp. 6–7, small-molecule metrics and Table 1](https://arxiv.org/abs/2511.15906)
 
 
 ## graphbp-atom
 
-**[GraphBP · Atom placement in a specified site](https://qianrong0709.github.io/PocketLens/#/methods/graphbp?config=graphbp-atom)** · [Original paper](https://proceedings.mlr.press/v162/liu22m.html) · Checked 2026-12-21
+**[GraphBP · Atom placement in a specified site](https://qianrong0709.github.io/PocketLens/#/methods/graphbp?config=graphbp-atom)** · [Original paper](https://proceedings.mlr.press/v162/liu22m.html) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1250,15 +1301,15 @@ GraphBP/trained_model/model_33.pth is in the repository and main_gen.py requests
 
 **Dataset split** · Partial evidence
 
-CrossDocked2020 uses LiGAN-style train0/test0 files with a corrected training list. The selected_test_targets.types subset referenced by the runner was not located in the tree.
+CrossDocked2020 uses LiGAN-style train0/test0 files with a corrected training list. The selected_test_targets.types subset referenced by the runner was not located in the tree. The setup script retrieves train0 and test0. Those files alone do not resolve the selected subset.
 
-[README.md#L25-L35](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/README.md#L25-L35) · [GraphBP/runner.py#L111-L121](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/runner.py#L111-L121) · [p. 7, dataset and settings](https://proceedings.mlr.press/v162/liu22m.html)
+[GraphBP/download_data.sh#L9-L15](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/download_data.sh#L9-L15) · [README.md#L25-L35](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/README.md#L25-L35) · [GraphBP/runner.py#L111-L121](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/runner.py#L111-L121) · [p. 7, dataset and settings](https://proceedings.mlr.press/v162/liu22m.html)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The paper applies UFF refinement, then Vina minimization and CNN scoring through Gnina. The provided generation script requests 100 molecules per input pair. main_eval.py alone does not establish replication of the external scorer.
+main_eval.py counts chemical validity after bond assignment and before optional UFF. The default enables ligand-only UFF and can skip failed minimizations. The paper’s subsequent Gnina minimization and CNN scoring remain paper-level evidence.
 
-[p. 7, evaluation metrics](https://proceedings.mlr.press/v162/liu22m.html) · [GraphBP/main_gen.py#L16-L31](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_gen.py#L16-L31) · [GraphBP/main_eval.py#L175-L190](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_eval.py#L175-L190)
+[GraphBP/main_eval.py#L125-L149](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_eval.py#L125-L149) · [GraphBP/main_eval.py#L19-L21](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_eval.py#L19-L21) · [p. 7, evaluation metrics](https://proceedings.mlr.press/v162/liu22m.html) · [GraphBP/main_gen.py#L16-L31](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_gen.py#L16-L31) · [GraphBP/main_eval.py#L175-L190](https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_eval.py#L175-L190)
 
 
 ## ipdiff-prior
@@ -1379,7 +1430,7 @@ The example enables atom fitting, UFF minimization and GNINA minimization, inclu
 
 ## lingo3dmol-tokens
 
-**[Lingo3DMol · Contact-aware 3D tokens](https://qianrong0709.github.io/PocketLens/#/methods/lingo3dmol?config=lingo3dmol-tokens)** · [Original paper](https://doi.org/10.1038/s42256-023-00775-6) · Checked 2026-12-21
+**[Lingo3DMol · Contact-aware 3D tokens](https://qianrong0709.github.io/PocketLens/#/methods/lingo3dmol?config=lingo3dmol-tokens)** · [Original paper](https://doi.org/10.1038/s42256-023-00775-6) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1393,11 +1444,11 @@ The author links for contact.pkl and gen_mol.pkl both returned HTTP 200 and bina
 
 [checkpoint/readme.md](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/checkpoint/readme.md) · [inference/inference_avoid_clash.py#L367-L370](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/inference/inference_avoid_clash.py#L367-L370)
 
-**Dataset split** · Paper reports
+**Dataset split** · Code inspected
 
-PDBbind 2020 fine-tuning excludes proteins above 30% similarity to DUD-E targets by MMseqs2. The retained set covers 9,024 PDB IDs. DUD-E is the evaluation set.
+The example passes datasets/dude_files to the inference loop. That manifest lists 101 distinct paths. The paper reports retaining 9,024 PDB IDs after the MMseqs2 similarity filter against DUD-E. The fine-tuning exclusion list has not been reconstructed.
 
-[Datasets and baselines](https://doi.org/10.1038/s42256-023-00775-6) · [datasets/dude_files](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/datasets/dude_files)
+[run.sh#L1-L4](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/run.sh#L1-L4) · [datasets/dude_files#L1-L101](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/datasets/dude_files#L1-L101) · [inference/inference_avoid_clash.py#L320-L342](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/inference/inference_avoid_clash.py#L320-L342) · [Datasets and baselines](https://doi.org/10.1038/s42256-023-00775-6) · [datasets/dude_files](https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/datasets/dude_files)
 
 **Evaluation protocol** · Paper reports
 
@@ -1408,7 +1459,7 @@ Report Glide SP in-place, min-in-place and redocking separately. Compare conform
 
 ## molcode-sbdd
 
-**[MolCode · Joint topology and coordinates](https://qianrong0709.github.io/PocketLens/#/methods/molcode?config=molcode-sbdd)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10411624/) · Checked 2026-12-21
+**[MolCode · Joint topology and coordinates](https://qianrong0709.github.io/PocketLens/#/methods/molcode?config=molcode-sbdd)** · [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10411624/) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -1466,7 +1517,7 @@ The PDB wrapper’s Metrics.vina_dock runs score_only, minimize and dock at exha
 
 ## neat-pocket-atom
 
-**[NEAT-POCKET · Hydrogen-aware atom generation](https://qianrong0709.github.io/PocketLens/#/methods/neat-pocket?config=neat-pocket-atom)** · [Original paper](https://arxiv.org/abs/2609.05097) · Checked 2026-12-21
+**[NEAT-POCKET · Hydrogen-aware atom generation](https://qianrong0709.github.io/PocketLens/#/methods/neat-pocket?config=neat-pocket-atom)** · [Original paper](https://arxiv.org/abs/2609.05097) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1480,17 +1531,17 @@ Figshare lists trained_models.zip separately from generated_data.zip. The defaul
 
 [Figshare record 33426877, trained_models.zip](https://doi.org/10.6084/m9.figshare.33426877) · [scripts/config_files/config_generation_from_pdb.yaml#L8-L18](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_generation_from_pdb.yaml#L8-L18) · [README.md#L47-L53](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/README.md#L47-L53)
 
-**Dataset split** · Paper reports
+**Dataset split** · Code inspected
 
-After filtering, SPINDR contains 35,333 / 68 / 223 training, validation and test pairs. CrossDocked contains 94,981 / 5,000 / 100. Keep the matching model and vocabulary together.
+The SPINDR loader selects distinct processed files by split name. The paper reports 35,333 / 68 / 223 pairs after filtering. The CrossDocked counts of 94,981 / 5,000 / 100 belong to a separate experiment. Exact membership was not checked.
 
-[Section 4.1, SPINDR and CrossDocked](https://arxiv.org/abs/2609.05097) · [scripts/config_files/config_generation_from_pdb.yaml#L7-L10](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_generation_from_pdb.yaml#L7-L10)
+[src/neat/dataset/dataset_spindr.py#L182-L201](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/dataset/dataset_spindr.py#L182-L201) · [src/neat/dataset/dataset_spindr.py#L231-L246](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/dataset/dataset_spindr.py#L231-L246) · [scripts/config_files/config_evaluation.yaml#L1-L3](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_evaluation.yaml#L1-L3) · [Section 4.1, SPINDR and CrossDocked](https://arxiv.org/abs/2609.05097) · [scripts/config_files/config_generation_from_pdb.yaml#L7-L10](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_generation_from_pdb.yaml#L7-L10)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-Gnina v1.1 gives Vina scores before and after local minimization. The paper separately measures strain and clashes with PoseCheck. Explicit hydrogens affect the comparisons.
+When compute_vina is enabled the evaluator calls Gnina twice on the generated and reference ligands, marks minimized outputs with _min and retains input-pose scores separately. The paper specifies v1.1 and separate PoseCheck metrics. The executable version was not tested.
 
-[p. 7, metrics and supplementary evaluation](https://arxiv.org/abs/2609.05097) · [scripts/config_files/config_evaluation.yaml#L1-L14](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_evaluation.yaml#L1-L14)
+[scripts/evaluation.py#L876-L887](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/evaluation.py#L876-L887) · [src/neat/utils/sbdd_metrics.py#L18-L50](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/utils/sbdd_metrics.py#L18-L50) · [p. 7, metrics and supplementary evaluation](https://arxiv.org/abs/2609.05097) · [scripts/config_files/config_evaluation.yaml#L1-L14](https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_evaluation.yaml#L1-L14)
 
 
 ## nucleusdiff-pocket
@@ -1640,7 +1691,7 @@ vina_score runs both score_only and minimize. vina_dock adds a docking search. T
 
 ## pidiff-denovo
 
-**[PIDiff · Physics-informed generation](https://qianrong0709.github.io/PocketLens/#/methods/pidiff?config=pidiff-denovo)** · [Original paper](https://www.sciencedirect.com/science/article/pii/S0010482524009508) · Checked 2026-12-23
+**[PIDiff · Physics-informed generation](https://qianrong0709.github.io/PocketLens/#/methods/pidiff?config=pidiff-denovo)** · [Original paper](https://www.sciencedirect.com/science/article/pii/S0010482524009508) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1650,9 +1701,9 @@ sample_diffusion.py reads the dataset configuration from the checkpoint and sele
 
 **Model weights** · Unverified
 
-The sample YAML points to a local logs directory. PIDiff_vina_docked.pt is a sampling result. No released generator checkpoint was confirmed.
+The sample YAML points to a local logs directory. PIDiff_vina_docked.pt is a sampling result. No released generator checkpoint was confirmed. The linked checkpoint request provides no official file listing.
 
-[configs/sampling.yml#L1-L3](https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/configs/sampling.yml#L1-L3) · [sampling_results/PIDiff_vina_docked.pt](https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/sampling_results/PIDiff_vina_docked.pt) · [README.md#L82-L94](https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/README.md#L82-L94)
+[Issue 3 · user report](https://github.com/hello-maker/PIDiff/issues/3) · [configs/sampling.yml#L1-L3](https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/configs/sampling.yml#L1-L3) · [sampling_results/PIDiff_vina_docked.pt](https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/sampling_results/PIDiff_vina_docked.pt) · [README.md#L82-L94](https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/README.md#L82-L94)
 
 **Dataset split** · Code inspected
 
@@ -1669,7 +1720,7 @@ vina_score runs both score_only and minimize. vina_dock adds a docking search. T
 
 ## pilot-base
 
-**[PILOT · Pocket-conditioned / unguided](https://qianrong0709.github.io/PocketLens/#/methods/pilot?config=pilot-base)** · [Original paper](https://doi.org/10.1039/D4SC03523B) · Checked 2026-12-23
+**[PILOT · Pocket-conditioned / unguided](https://qianrong0709.github.io/PocketLens/#/methods/pilot?config=pilot-base)** · [Original paper](https://doi.org/10.1039/D4SC03523B) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1679,9 +1730,9 @@ generate_ligands_multi.py reads processed files keyed by an SDF name, including 
 
 **Model weights** · Unverified
 
-The checkpoint section remains a placeholder. The CLI contains a machine-local model path.
+The checkpoint section remains a placeholder. The CLI contains a machine-local model path. The linked checkpoint request provides no official file listing.
 
-[README.md#L84-L88](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/README.md#L84-L88) · [experiments/generate_ligands_multi.py#L631-L636](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/generate_ligands_multi.py#L631-L636)
+[Issue 5 · user report](https://github.com/jule-c/PILOT/issues/5) · [README.md#L84-L88](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/README.md#L84-L88) · [experiments/generate_ligands_multi.py#L631-L636](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/generate_ligands_multi.py#L631-L636)
 
 **Dataset split** · Code inspected
 
@@ -1698,7 +1749,7 @@ docking_multi.py defaults to qvina2. The Vina branches calculate score and minim
 
 ## pilot-guided
 
-**[PILOT · Multi-objective guidance](https://qianrong0709.github.io/PocketLens/#/methods/pilot?config=pilot-guided)** · [Original paper](https://doi.org/10.1039/D4SC03523B) · Checked 2026-12-23
+**[PILOT · Multi-objective guidance](https://qianrong0709.github.io/PocketLens/#/methods/pilot?config=pilot-guided)** · [Original paper](https://doi.org/10.1039/D4SC03523B) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1708,9 +1759,9 @@ generate_ligands_multi.py reads processed files keyed by an SDF name, including 
 
 **Model weights** · Unverified
 
-The checkpoint section remains a placeholder. No matched generator and guidance predictor bundle was established.
+The checkpoint section remains a placeholder. No matched generator and guidance predictor bundle was established. The linked checkpoint request provides no official file listing.
 
-[README.md#L84-L88](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/README.md#L84-L88) · [experiments/generate_ligands_multi.py#L631-L636](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/generate_ligands_multi.py#L631-L636)
+[Issue 4 · user report](https://github.com/jule-c/PILOT/issues/4) · [README.md#L84-L88](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/README.md#L84-L88) · [experiments/generate_ligands_multi.py#L631-L636](https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/generate_ligands_multi.py#L631-L636)
 
 **Dataset split** · Code inspected
 
@@ -1756,7 +1807,7 @@ The released QVinaDockingTask invokes qvina2.1 and parses docked outputs. This i
 
 ## pmdm-lead
 
-**[PMDM · Lead optimization / seed fragment](https://qianrong0709.github.io/PocketLens/#/methods/pmdm?config=pmdm-lead)** · [Original paper](https://www.nature.com/articles/s41467-024-46569-1) · Checked 2026-12-23
+**[PMDM · Lead optimization / seed fragment](https://qianrong0709.github.io/PocketLens/#/methods/pmdm?config=pmdm-lead)** · [Original paper](https://www.nature.com/articles/s41467-024-46569-1) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1772,15 +1823,15 @@ Zenodo lists 500.pt alongside the data and results. The fragment example passes 
 
 **Dataset split** · Partial evidence
 
-The training split is documented. The fragment example uses 2VUK. Its correspondence to the lead optimization study and split membership remain unresolved.
+The fragment README names 2VUK while the parser defaults to 4yhj. The training split is documented. Neither example establishes the lead study test cohort.
 
-[README.md#L110-L135](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/README.md#L110-L135) · [configs/crossdock_epoch.yml#L67-L71](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/configs/crossdock_epoch.yml#L67-L71) · [Release files](https://zenodo.org/records/10630921)
+[sample_frag.py#L100-L108](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L100-L108) · [README.md#L110-L135](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/README.md#L110-L135) · [configs/crossdock_epoch.yml#L67-L71](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/configs/crossdock_epoch.yml#L67-L71) · [Release files](https://zenodo.org/records/10630921)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The paper describes target-specific lead optimization and experimental follow-up including CDK2. These endpoints are separate from the de novo docking benchmark.
+The fragment route computes SA and QED per reconstructed molecule. It logs mean SA. Its mean QED and Vina logging lines are commented out. The paper’s CDK2 follow-up and the de novo docking benchmark are separate from this code path.
 
-[Lead optimization experiments · CDK2](https://www.nature.com/articles/s41467-024-46569-1)
+[sample_frag.py#L325-L333](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L325-L333) · [sample_frag.py#L360-L369](https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L360-L369) · [Lead optimization experiments · CDK2](https://www.nature.com/articles/s41467-024-46569-1)
 
 
 ## pocket2mol-denovo
@@ -1814,7 +1865,7 @@ evaluate.py runs QVinaDockingTask. The qvina2 command searches a 20 Å cube with
 
 ## pocketflow-denovo
 
-**[PocketFlow · De novo / knowledge-guided flow](https://qianrong0709.github.io/PocketLens/#/methods/pocketflow?config=pocketflow-denovo)** · [Original paper](https://www.nature.com/articles/s42256-024-00808-8) · Checked 2026-12-23
+**[PocketFlow · De novo / knowledge-guided flow](https://qianrong0709.github.io/PocketLens/#/methods/pocketflow?config=pocketflow-denovo)** · [Original paper](https://www.nature.com/articles/s42256-024-00808-8) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -1828,17 +1879,17 @@ The example uses ZINC-pretrained-255000.pt. PubChem-pretrained-315000.pt is also
 
 [ckpt/ZINC-pretrained-255000.pt](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/ckpt/ZINC-pretrained-255000.pt) · [ckpt/PubChem-pretrained-315000.pt](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/ckpt/PubChem-pretrained-315000.pt) · [README.md#L10-L15](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/README.md#L10-L15)
 
-**Dataset split** · Partial evidence
+**Dataset split** · Code inspected
 
-ZINC pretraining and CrossDocked2020 fine-tuning are documented. The Zenodo listing contains a training LMDB. The exact held-out membership for this checkpoint is unresolved.
+The fine-tuning script opens crossdocked_pocket10.lmdb. The loader shuffles indices with seed 0, reserves 100 for validation and trains on the remainder. Pretraining uses a separate validation size. Test-set identity and LMDB order were not established.
 
-[Training data files](https://zenodo.org/records/10142813) · [README.md#L67-L88](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/README.md#L67-L88) · [Data availability](https://www.nature.com/articles/s42256-024-00808-8)
+[finetuning.py#L29-L31](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/finetuning.py#L29-L31) · [pocket_flow/utils/load_dataset.py#L86-L95](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/pocket_flow/utils/load_dataset.py#L86-L95) · [pretraining.py#L59-L63](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/pretraining.py#L59-L63) · [Training data files](https://zenodo.org/records/10142813) · [README.md#L67-L88](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/README.md#L67-L88) · [Data availability](https://www.nature.com/articles/s42256-024-00808-8)
 
-**Evaluation protocol** · Partial evidence
+**Evaluation protocol** · Code inspected
 
-The example specifies a sampling budget. The paper describes compound testing and structural validation for HAT1 and YTHDC1. A matched benchmark docking procedure was not established.
+The generator reports validity as saved SMILES count divided by num_gen and uniqueness as distinct SMILES divided by saved count. The loop assigns mol only for truthy results and lacks a zero-count guard for uniqueness. Treat failed attempts carefully. This covers chemical metrics only. Docking and experimental endpoints remain separate.
 
-[Abstract · target-specific validation](https://www.nature.com/articles/s42256-024-00808-8) · [README.md#L10-L15](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/README.md#L10-L15)
+[pocket_flow/generate.py#L348-L384](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/pocket_flow/generate.py#L348-L384) · [main_generate.py#L89-L94](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/main_generate.py#L89-L94) · [Abstract · target-specific validation](https://www.nature.com/articles/s42256-024-00808-8) · [README.md#L10-L15](https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/README.md#L10-L15)
 
 
 ## pocketxmol-center
@@ -1930,7 +1981,7 @@ The batch evaluator calls docking_with_sdf and parses docked poses. The qvina02 
 
 ## sculptdrug-denovo
 
-**[SculptDrug · De novo / spatial boundaries](https://qianrong0709.github.io/PocketLens/#/methods/sculptdrug?config=sculptdrug-denovo)** · [Original paper](https://ojs.aaai.org/index.php/AAAI/article/download/37139/41101) · Checked 2026-12-23
+**[SculptDrug · De novo / spatial boundaries](https://qianrong0709.github.io/PocketLens/#/methods/sculptdrug?config=sculptdrug-denovo)** · [Original paper](https://ojs.aaai.org/index.php/AAAI/article/download/37139/41101) · Checked 2026-12-24
 
 **Inference entry** · Unverified
 
@@ -2017,7 +2068,7 @@ The docking_with_sdf helper invokes qvina02 with a 20 Å cube. This documents th
 
 ## tagmol-guided
 
-**[TAGMol · Multiple objective guidance](https://qianrong0709.github.io/PocketLens/#/methods/tagmol?config=tagmol-guided)** · [Original paper](https://arxiv.org/abs/2406.01650) · Checked 2026-12-21
+**[TAGMol · Multiple objective guidance](https://qianrong0709.github.io/PocketLens/#/methods/tagmol?config=tagmol-guided)** · [Original paper](https://arxiv.org/abs/2406.01650) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2027,9 +2078,9 @@ scripts/sample_multi_guided_diffusion.py selects a test example and loads a diff
 
 **Model weights** · Author documentation
 
-The authors link one folder for the backbone and guide models. The YAML specifies distinct checkpoints. The hosted file list could not be independently confirmed.
+The authors link one folder for the backbone and guide models. The YAML specifies distinct checkpoints. The hosted file list could not be independently confirmed. A user reported a broken link. That report does not establish permanent removal.
 
-[README.md#L40-L42](https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/README.md#L40-L42) · [configs/noise_guide_multi/sampling_guided_qed_0.33_sa_0.33_ba_0.34.yml#L1-L24](https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/configs/noise_guide_multi/sampling_guided_qed_0.33_sa_0.33_ba_0.34.yml#L1-L24)
+[Issue 4 · user report](https://github.com/MoleculeAI/TAGMol/issues/4) · [README.md#L40-L42](https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/README.md#L40-L42) · [configs/noise_guide_multi/sampling_guided_qed_0.33_sa_0.33_ba_0.34.yml#L1-L24](https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/configs/noise_guide_multi/sampling_guided_qed_0.33_sa_0.33_ba_0.34.yml#L1-L24)
 
 **Dataset split** · Code inspected
 
@@ -2046,7 +2097,7 @@ The README explicitly selects vina_score, producing raw and locally minimized re
 
 ## targetdiff-pocket
 
-**[TargetDiff · Prepared pocket with supplied sampling.yml](https://qianrong0709.github.io/PocketLens/#/methods/targetdiff?config=targetdiff-pocket)** · [Original paper](https://openreview.net/forum?id=kJqXEPXMsE0) · Checked 2026-12-23
+**[TargetDiff · Prepared pocket with supplied sampling.yml](https://qianrong0709.github.io/PocketLens/#/methods/targetdiff?config=targetdiff-pocket)** · [Original paper](https://openreview.net/forum?id=kJqXEPXMsE0) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2056,9 +2107,9 @@ sample_for_pocket.py takes the supplied pocket PDB as protein atoms and loads th
 
 **Model weights** · Author documentation
 
-The author links a Drive folder and the YAML expects pretrained_diffusion.pt. The remote file listing could not be confirmed.
+The original sample configuration expects pretrained_diffusion.pt. The authors’ folder inventory remains unconfirmed. CBGBench lists a separate pretrained.pt under denovo/targetdiff. Its compatibility with the original pocket wrapper is unknown.
 
-[README.md#L86-L92](https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/README.md#L86-L92) · [configs/sampling.yml#L1-L3](https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/configs/sampling.yml#L1-L3)
+[CBGBench README.MD#L241-L262](https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L241-L262) · [CBGBench · denovo/targetdiff/pretrained.pt (separate implementation)](https://drive.google.com/drive/folders/1M2BX3RXVcnqUQTmyFJSKYDivv6IssIAH) · [README.md#L86-L92](https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/README.md#L86-L92) · [configs/sampling.yml#L1-L3](https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/configs/sampling.yml#L1-L3)
 
 **Dataset split** · Code inspected
 
@@ -2075,7 +2126,7 @@ vina_score runs both score_only and minimize. vina_dock adds a docking search. E
 
 ## topmt-mapping
 
-**[TopMT-GAN · Pocket mapping](https://qianrong0709.github.io/PocketLens/#/methods/topmt?config=topmt-mapping)** · [Original paper](https://doi.org/10.1039/D4SC05211K) · Checked 2026-12-23
+**[TopMT-GAN · Pocket mapping](https://qianrong0709.github.io/PocketLens/#/methods/topmt?config=topmt-mapping)** · [Original paper](https://doi.org/10.1039/D4SC05211K) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2091,9 +2142,9 @@ The repository lists separate topology and atom-type assignment checkpoints. Bot
 
 **Dataset split** · Partial evidence
 
-The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed.
+The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed. The DGT loader shuffles a single collection of batch files. This establishes data ingestion only. A mode-specific partition for topology and assignment is still needed.
 
-[Methods · Dataset](https://doi.org/10.1039/D4SC05211K)
+[scripts/train_DGT.py#L54-L57](https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/train_DGT.py#L54-L57) · [src/pbdd/data_processing/dataset.py#L45-L51](https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/src/pbdd/data_processing/dataset.py#L45-L51) · [Methods · Dataset](https://doi.org/10.1039/D4SC05211K)
 
 **Evaluation protocol** · Code inspected
 
@@ -2104,7 +2155,7 @@ Assignment calls a Vina optimization helper. The post-docking stage performs a s
 
 ## topmt-scaffold
 
-**[TopMT-GAN · Scaffold hopping](https://qianrong0709.github.io/PocketLens/#/methods/topmt?config=topmt-scaffold)** · [Original paper](https://doi.org/10.1039/D4SC05211K) · Checked 2026-12-23
+**[TopMT-GAN · Scaffold hopping](https://qianrong0709.github.io/PocketLens/#/methods/topmt?config=topmt-scaffold)** · [Original paper](https://doi.org/10.1039/D4SC05211K) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2120,9 +2171,9 @@ The repository lists separate topology and atom-type assignment checkpoints. Bot
 
 **Dataset split** · Partial evidence
 
-The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed.
+The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed. The DGT loader shuffles a single collection of batch files. This establishes data ingestion only. A mode-specific partition for topology and assignment is still needed.
 
-[Methods · Dataset](https://doi.org/10.1039/D4SC05211K)
+[scripts/train_DGT.py#L54-L57](https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/train_DGT.py#L54-L57) · [src/pbdd/data_processing/dataset.py#L45-L51](https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/src/pbdd/data_processing/dataset.py#L45-L51) · [Methods · Dataset](https://doi.org/10.1039/D4SC05211K)
 
 **Evaluation protocol** · Code inspected
 
@@ -2133,7 +2184,7 @@ Assignment calls a Vina optimization helper. The post-docking stage performs a s
 
 ## voxbind-denovo
 
-**[VoxBind · De novo / walk-jump](https://qianrong0709.github.io/PocketLens/#/methods/voxbind?config=voxbind-denovo)** · [Original paper](https://proceedings.mlr.press/v235/pinheiro24a.html) · Checked 2026-12-23
+**[VoxBind · De novo / walk-jump](https://qianrong0709.github.io/PocketLens/#/methods/voxbind?config=voxbind-denovo)** · [Original paper](https://proceedings.mlr.press/v235/pinheiro24a.html) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2143,9 +2194,9 @@ sample_from_file.py passes the PDB and ligand SDF through preprocessing. The def
 
 **Model weights** · Unverified
 
-The example refers to exps/exp_sig0.9, a local training output. A downloadable checkpoint for the example was not verified.
+In issue 1 a maintainer said release authorization had not been granted at the time. No later official checkpoint listing was confirmed in this review.
 
-[README.md#L40-L58](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L40-L58)
+[VoxBind issue 1 · maintainer response](https://github.com/Genentech/Voxbind/issues/1#issuecomment-2271131433) · [README.md#L40-L58](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L40-L58)
 
 **Dataset split** · Code inspected
 
@@ -2155,14 +2206,14 @@ Preprocessing reads split_by_name.pt. The loader reserves 100 shuffled training 
 
 **Evaluation protocol** · Paper reports
 
-The CrossDocked test table separates the generated pose, local minimization and redocking. The 8UWP file example is outside that table.
+The CrossDocked test table separates the generated pose, local minimization and redocking. The 8UWP file example is outside that table. The file wrapper counts distinct SMILES after conversion. This is an output stopping rule. It does not implement benchmark scoring.
 
-[Table 1 and Vina metric definitions](https://proceedings.mlr.press/v235/pinheiro24a.html) · [README.md#L61-L68](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L61-L68)
+[voxbind/utils/sampling_utils.py#L294-L324](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/voxbind/utils/sampling_utils.py#L294-L324) · [Table 1 and Vina metric definitions](https://proceedings.mlr.press/v235/pinheiro24a.html) · [README.md#L61-L68](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L61-L68)
 
 
 ## voxbind-seed
 
-**[VoxBind · Ligand-initialized Langevin chain](https://qianrong0709.github.io/PocketLens/#/methods/voxbind?config=voxbind-seed)** · [Original paper](https://proceedings.mlr.press/v235/pinheiro24a.html) · Checked 2026-12-23
+**[VoxBind · Ligand-initialized Langevin chain](https://qianrong0709.github.io/PocketLens/#/methods/voxbind?config=voxbind-seed)** · [Original paper](https://proceedings.mlr.press/v235/pinheiro24a.html) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2172,9 +2223,9 @@ sample_from_file.py passes the PDB and ligand SDF through preprocessing. The 6AU
 
 **Model weights** · Unverified
 
-The example refers to exps/exp_sig0.9, a local training output. A downloadable checkpoint for the example was not verified.
+In issue 1 a maintainer said release authorization had not been granted at the time. No later official checkpoint listing was confirmed in this review.
 
-[README.md#L40-L58](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L40-L58)
+[VoxBind issue 1 · maintainer response](https://github.com/Genentech/Voxbind/issues/1#issuecomment-2271131433) · [README.md#L40-L58](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L40-L58)
 
 **Dataset split** · Code inspected
 
@@ -2184,14 +2235,14 @@ Preprocessing reads split_by_name.pt. The loader reserves 100 shuffled training 
 
 **Evaluation protocol** · Partial evidence
 
-The 6AU3 ligand-initialized example specifies 100 steps and no warm-up. No separate benchmark scoring protocol was established for this example.
+The 6AU3 ligand-initialized example specifies 100 steps and no warm-up. No separate benchmark scoring protocol was established for this example. The file wrapper counts distinct SMILES after conversion. This is an output stopping rule. It does not implement benchmark scoring.
 
-[README.md#L74-L85](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L74-L85)
+[voxbind/utils/sampling_utils.py#L294-L324](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/voxbind/utils/sampling_utils.py#L294-L324) · [README.md#L74-L85](https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L74-L85)
 
 
 ## wang-ed-experimental
 
-**[Wang et al. (2022) · Experimental pocket density](https://qianrong0709.github.io/PocketLens/#/methods/wang-ed?config=wang-ed-experimental)** · [Original paper](https://doi.org/10.1038/s41598-022-19363-6) · Checked 2026-12-21
+**[Wang et al. (2022) · Experimental pocket density](https://qianrong0709.github.io/PocketLens/#/methods/wang-ed?config=wang-ed-experimental)** · [Original paper](https://doi.org/10.1038/s41598-022-19363-6) · Checked 2026-12-24
 
 **Inference entry** · By request
 
@@ -2220,7 +2271,7 @@ For the HPK1 case the authors score 10,000 randomly selected low-similarity prop
 
 ## yueldesign-joint
 
-**[YuelDesign · Joint protein–ligand diffusion](https://qianrong0709.github.io/PocketLens/#/methods/yueldesign?config=yueldesign-joint)** · [Original paper](https://doi.org/10.1126/sciadv.aeb7045) · Checked 2026-12-23
+**[YuelDesign · Joint protein–ligand diffusion](https://qianrong0709.github.io/PocketLens/#/methods/yueldesign?config=yueldesign-joint)** · [Original paper](https://doi.org/10.1126/sciadv.aeb7045) · Checked 2026-12-24
 
 **Inference entry** · Code inspected
 
@@ -2240,8 +2291,8 @@ The similarity-constrained MOAD splitter groups examples before allocation with 
 
 [data/MOAD/similarity_constrained_split.py#L184-L206](https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/data/MOAD/similarity_constrained_split.py#L184-L206) · [data/MOAD/split_moad.py#L3-L12](https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/data/MOAD/split_moad.py#L3-L12) · [README.md#L151-L175](https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/README.md#L151-L175)
 
-**Evaluation protocol** · Paper reports
+**Evaluation protocol** · Code inspected
 
-The study reports pocket structural similarity and compares AutoDock Vina and MedusaDock scores for the CDK2 example. The exact Vina search mode is unresolved.
+The wrapper checks connectivity, ring sizes and kekulization. Its batch summary counts valid outputs per request after up to ten outer attempts, so it cannot measure single-attempt validity. The paper’s pocket similarity, Vina and MedusaDock comparisons were not verified in this wrapper.
 
-[Results · Fig. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/)
+[yuel_design.py#L157-L181](https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/yuel_design.py#L157-L181) · [yuel_design.py#L355-L388](https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/yuel_design.py#L355-L388) · [Results · Fig. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/)

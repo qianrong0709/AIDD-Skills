@@ -55,9 +55,10 @@ python3 "$pl" --check-text related-work.md --json
 - `--list` 列出配置和可用的英文输入标签。`--available` 保留缺少输入的配置，方便排查缺口。同一方法的不同入口可能用到不同信息。
 - 只有明确标注为 apo 的配置才会通过 `--state Apo`。建议先查看所有配置，再筛选。未知状态可以用 `--state Unknown` 单独查看。
 - 把 `related-work.md` 换成本地稿件路径。工具会匹配中英文句子中的方法名，是否正确引用仍需看上下文。稿件留在本地。
-- 2026 年 12 月 23 日的目录覆盖综述表 1 的 29 种三维生成方法和 2 种相关方法，另附表 4 的 8 个研究内比较案例。PGMG、ECloudGen 和正文提到的 PocketGPT 单列，均不计入 59 种方法。
+- 2026 年 12 月 24 日的目录覆盖综述表 1 的 29 种三维生成方法和 2 种相关方法，另附表 4 的 8 个研究内比较案例。PGMG、ECloudGen 和正文提到的 PocketGPT 单列，均不计入 59 种方法。
 - 74 个配置中，66 个已核对具体的推理代码，8 个目前仅能确认论文中的输入条件。后者即使满足已列出的全部输入，也会返回 `partial`。
-- [逐项核查记录](skills/pocketlens/references/reproducibility.md)覆盖全部 74 个配置。其中 [36 个配置](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected)查到了推理入口、划分选择和评估代码，也找到了权重文件或压缩包。我们没有加载权重或运行模型。用 `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` 查看各项统计。
+- [逐项核查记录](skills/pocketlens/references/reproducibility.md)覆盖全部 74 个配置。其中 [45 个配置](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected)查到了推理入口、划分选择和评估代码，也找到了权重文件或压缩包。我们没有加载权重或运行模型。用 `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` 查看各项统计。
+- [38 个配置逐项复查](skills/pocketlens/references/reproducibility.md#evidence-gaps)补到 18 项直接证据。[29 个配置仍有缺口](https://qianrong0709.github.io/PocketLens/#/methods?gap=Any+gap)。可用 `--gap any --list` 查看清单。划分代码可能只负责读取分区，评估代码也可能仅覆盖有效率等指标。
 
 [按四类浏览方法索引](skills/pocketlens/references/method-index.md) · [在线筛选和对比](https://qianrong0709.github.io/PocketLens/#/methods) · [离线数据](skills/pocketlens/references/atlas.json)
 

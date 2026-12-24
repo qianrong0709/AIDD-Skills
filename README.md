@@ -89,11 +89,13 @@ python3 skills/pocketlens/scripts/pocketlens.py --check-text related-work.md --t
 
 [Browse the 59 methods](skills/pocketlens/references/method-index.md) · [Open Methods Explorer](https://qianrong0709.github.io/PocketLens/#/methods) · [Offline JSON](skills/pocketlens/references/atlas.json)
 
-The 2026-12-23 catalog maps 29 core methods and two related approaches to Table 1 of the review. Table 4 adds study context for eight methods. PGMG, ECloudGen and PocketGPT are listed separately because a molecular string still needs a bound pose.
+The 2026-12-24 catalog maps 29 core methods and two related approaches to Table 1 of the review. Table 4 adds study context for eight methods. PGMG, ECloudGen and PocketGPT are listed separately because a molecular string still needs a bound pose.
 
 We inspected the inference code for 66 configurations. The other eight have paper-level input conditions. Even a full input match on those records returns `partial`.
 
-[Reproducibility notes](skills/pocketlens/references/reproducibility.md) cover all 74 configurations. For [36 configurations](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected), we found code for inference, split selection and evaluation plus a listed weight file or archive. We did not load checkpoints or run the models. Run `python3 skills/pocketlens/scripts/pocketlens.py --audit --summary` for the breakdown.
+[Reproducibility notes](skills/pocketlens/references/reproducibility.md) cover all 74 configurations. For [45 configurations](https://qianrong0709.github.io/PocketLens/#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected), we found code for inference, split selection and evaluation plus a listed weight file or archive. We did not load checkpoints or run the models. Run `python3 skills/pocketlens/scripts/pocketlens.py --gap any --list` for the outstanding items.
+
+The [38-configuration follow-up](skills/pocketlens/references/reproducibility.md#evidence-gaps) resolved 18 evidence gaps. [29 configurations still have gaps](https://qianrong0709.github.io/PocketLens/#/methods?gap=Any+gap). A split selector can establish which partition is read without verifying every ID. Evaluation code may cover only a specific metric such as validity.
 
 Use a local manuscript path for `related-work.md`. Name matches need manual citation review.
 

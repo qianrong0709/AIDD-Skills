@@ -1,8 +1,8 @@
 # PocketLens method index
 
-[59 methods and 74 configurations](https://qianrong0709.github.io/PocketLens/#/methods) · [Review](https://doi.org/10.1039/D6DD00558F) · [Offline catalog](atlas.json) · 2026-12-23
+[59 methods and 74 configurations](https://qianrong0709.github.io/PocketLens/#/methods) · [Review](https://doi.org/10.1039/D6DD00558F) · [Offline catalog](atlas.json) · 2026-12-24
 
-[Review all 74 configuration audits](reproducibility.md) · [Filter by weight evidence](https://qianrong0709.github.io/PocketLens/#/methods?weights=File+listed)
+[Review all 74 configuration audits](reproducibility.md) · [38-row follow-up](reproducibility.md#evidence-gaps) · [Filter by weight evidence](https://qianrong0709.github.io/PocketLens/#/methods?weights=File+listed)
 
 Open a method to inspect individual input claims. Each model has one primary family. The four families follow the review. Assignments beyond Table 1 are editorial. The reference numbers below belong to the review. A dash means no reference was mapped.
 

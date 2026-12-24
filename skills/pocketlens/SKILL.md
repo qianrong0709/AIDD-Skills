@@ -32,11 +32,14 @@ python3 scripts/pocketlens.py --task "De novo" --check-text related-work.md --js
 
 ```sh
 python3 scripts/pocketlens.py --audit --summary
+python3 scripts/pocketlens.py --gap any --list
+python3 scripts/pocketlens.py --gap weights --summary
 python3 scripts/pocketlens.py --weights file_listed --list
 python3 scripts/pocketlens.py --entry code_reviewed --weights file_listed --split code_reviewed --protocol code_reviewed --list
 python3 scripts/pocketlens.py --audit IRDiff DynamicFlow --markdown
 ```
 
+- For missing evidence, use `--gap any` or select `entry`, `weights`, `split` or `protocol`. Report `audit_gaps` per configuration. See [the 38-row follow-up](references/reproducibility.md#evidence-gaps) for the previous gaps. A split selector need not verify membership. Name the specific evaluation metric that was inspected. Never transfer a benchmark checkpoint to an original implementation without evidence.
 - Inspect [the evidence notes](references/reproducibility.md) for all 74 configurations. Use each record’s `audit.checked` date. Interpret missing weights separately from missing code. Check the actual code path when a CLI label or a YAML comment conflicts with the implementation.
 - For each selected configuration, cite `audit.entry`, `audit.weights`, `audit.split` and `audit.protocol` separately using their `sources` and locators. Identify the branch, dataset partition and aggregation rule. Keep the published setting distinct from example defaults and later benchmark implementations.
 - `audit.protocol` covers evaluation in general, including validity, pose checks or recovery. The narrower `evaluation` field describes docking or affinity scoring. Keep it unknown when a source establishes only other metrics.
@@ -44,7 +47,7 @@ python3 scripts/pocketlens.py --audit IRDiff DynamicFlow --markdown
 
 ## Read the evidence
 
-- The [Methods Explorer](https://qianrong0709.github.io/PocketLens/#/methods) and this snapshot use the same method and configuration IDs. Link to a route with `https://qianrong0709.github.io/PocketLens/#/methods/{method_id}?config={id}`. The full offline catalog contains 59 methods and 74 configurations as of 2026-12-23. Use `--summary` for counts after filtering. `--list` omits the full record fields.
+- The [Methods Explorer](https://qianrong0709.github.io/PocketLens/#/methods) and this snapshot use the same method and configuration IDs. Link to a route with `https://qianrong0709.github.io/PocketLens/#/methods/{method_id}?config={id}`. The full offline catalog contains 59 methods and 74 configurations as of 2026-12-24. Use `--summary` for counts after filtering. `--list` omits the full record fields.
 - Follow the [review](https://doi.org/10.1039/D6DD00558F) for terminology. The primary families are `geometry`, `semantic`, `reformulation` and `adaptability`. Methods can use several signals. Family assignments beyond Table 1 are editorial. Table 1 covers 29 core methods plus PGMG and ECloudGen. These two and PocketGPT are in `related`, outside the 3D configuration count.
 - `--table 4` selects methods with a within-study comparison. Read `methods[].study_evidence` and quote the setting before discussing its interpretation. This comparison does not apply automatically to every configuration. Cite the original study for its results.
 - `input_scope` distinguishes `atlas` (original record), `entrypoint` (specific code or instructions) and `paper` (partial model conditions). A matching paper-level inventory returns `partial`. Check per-field `status` and `locator`. `reported` denotes a source report, `reviewed` a review annotation, `documented` repository instructions, `code_reviewed` inspection of source code and `unknown` an unresolved field. No label establishes a successful run.

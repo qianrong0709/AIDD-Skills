@@ -202,6 +202,23 @@ class ReviewCatalogTests(unittest.TestCase):
         self.assertEqual(56, result("--weights", "file_listed", "--summary")["summary"]["audited"])
         self.assertFalse(result("MolCRAFT", "--weights", "unverified")["records"])
 
+    def test_evidence_gaps_by_configuration(self):
+        rows = {r["id"]: r for r in result("--gap", "any", "--list")["records"]}
+        self.assertEqual(29, len(rows))
+        self.assertEqual(["weights"], rows["d3fg-groups"]["audit_gaps"])
+        self.assertEqual(["weights", "protocol"], rows["voxbind-seed"]["audit_gaps"])
+        self.assertNotIn("funcbind-small", rows)
+        out = result("--audit", "--summary")["summary"]
+        self.assertEqual({"entry": 8, "weights": 18, "split": 14, "protocol": 17}, out["audit_gaps"])
+        for field, count in out["audit_gaps"].items():
+            self.assertEqual(count, len(result("--gap", field)["records"]))
+        self.assertFalse(result("--gap", "weights", "--weights", "file_listed")["records"])
+        rows = result("--audit")["records"]
+        self.assertEqual(38, sum(r["audit"]["checked"] == "2026-12-24" for r in rows))
+        ep = next(r for r in rows if r["id"] == "epmolgen-electrostatics")
+        self.assertEqual("reported", ep["evidence"]["evaluation"]["status"])
+        self.assertEqual("code_reviewed", ep["audit"]["protocol"]["status"])
+
     def test_route_specific_exceptions(self):
         out = result("GraphBP", "FLAG", "ED2Mol", "--available", "Prepared protein pocket")
         missing = {r["name"]: r["inventory"]["missing"] for r in out["records"]}
@@ -216,12 +233,12 @@ class ReviewCatalogTests(unittest.TestCase):
     def test_combined_audit_filters(self):
         out = result("--entry", "code_reviewed", "--weights", "file_listed",
                      "--split", "code_reviewed", "--protocol", "code_reviewed", "--list")
-        self.assertEqual(36, len(out["records"]))
+        self.assertEqual(45, len(out["records"]))
         ids = {r["id"] for r in out["records"]}
         self.assertTrue({"molcraft-pdb", "irdiff-retrieval", "autofragdiff-pocket"} <= ids)
         self.assertTrue({"autofragdiff-scaffold", "targetdiff-pocket"}.isdisjoint(ids))
         self.assertEqual(["difffbdd"], [r["method_id"] for r in result("--split", "unverified")["records"]])
-        self.assertEqual(25, result("--protocol", "reported", "--summary")["summary"]["audited"])
+        self.assertEqual(14, result("--protocol", "reported", "--summary")["summary"]["audited"])
 
     def test_audit_markdown_links_and_missing_items(self):
         output = subprocess.check_output([sys.executable, SCRIPT, "IRDiff", "--audit", "--markdown"], text=True)
@@ -235,8 +252,8 @@ class ReviewCatalogTests(unittest.TestCase):
 
     def test_release_evidence_is_configuration_specific(self):
         rows = {r["id"]: r for r in result("--audit")["records"]}
-        self.assertEqual(48, sum(r["audit"]["checked"] == "2026-12-23" for r in rows.values()))
-        self.assertEqual(26, sum(r["audit"]["checked"] == "2026-12-21" for r in rows.values()))
+        self.assertEqual(31, sum(r["audit"]["checked"] == "2026-12-23" for r in rows.values()))
+        self.assertEqual(5, sum(r["audit"]["checked"] == "2026-12-21" for r in rows.values()))
         for key, file in (("dihedral", "dihedral_208.pt"), ("geomgnn", "cartesian_val_158.pt"),
                           ("geomopt", "freq0_val_90.pt")):
             row = rows["fraggen-" + key]
